@@ -1,7 +1,10 @@
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { isLocale } from "@/lib/i18n/config";
 import { site } from "@/lib/site";
+import { R2UploadDiagram } from "@/components/r2-upload-diagram";
+import { LanguageHint } from "@/components/language-hint";
 
 export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -10,47 +13,264 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
 
   return (
     <main id="content" className="page-frame home">
-      <section className="home-hero" aria-label={site.name}>
-        <div className="home-intro">
-          <p className="meta home-kicker">
-            <span>{dict.home.location}</span>
-            <span className="meta-dot" aria-hidden="true" />
-            <span>{dict.home.availability}</span>
+      <section className="hero" id="top" aria-label={site.name}>
+        <div className="hero-copy">
+          <p className="meta hero-eyebrow">
+            <span>{dict.hero.eyebrow}</span>
           </p>
-          <h1 className="home-title">{site.name}</h1>
-          <p className="home-lead">
-            <span className="home-role">{dict.home.role} </span>
-            {dict.home.intro}
+
+          <LanguageHint
+            locale={lang}
+            text={dict.hero.languageHint}
+            label={dict.a11y.languageHint}
+          />
+
+          <p className="hero-status" role="status">
+            <span className="hero-status-dot" aria-hidden="true" />
+            <span className="hero-status-text">
+              <span className="hero-status-full">{dict.hero.status}</span>
+              <span className="hero-status-compact">{dict.hero.statusCompact}</span>
+              <span className="hero-status-separator" aria-hidden="true">
+                {dict.hero.statusSeparator}
+              </span>
+              <span className="hero-status-detail">{dict.hero.statusDetail}</span>
+            </span>
           </p>
+
+          <h1 className="hero-title">{site.name}</h1>
+
+          <p className="hero-lead">
+            <span className="hero-role">{dict.hero.role} </span>
+            {dict.hero.intro}
+          </p>
+
+          <div className="hero-actions">
+            <a className="btn-primary" href={`/${lang}#contact`}>
+              {dict.hero.ctaContact}
+            </a>
+            <a className="btn-secondary" href={site.github} target="_blank" rel="noreferrer noopener">
+              {dict.hero.ctaGithub}
+              <span className="btn-arrow" aria-hidden="true">{dict.hero.externalIcon}</span>
+            </a>
+            <a className="btn-secondary" href={site.linkedin} target="_blank" rel="noreferrer noopener">
+              {dict.hero.ctaLinkedin}
+              <span className="btn-arrow" aria-hidden="true">{dict.hero.externalIcon}</span>
+            </a>
+            <a className="btn-secondary" href="/cv.pdf" download>
+              {dict.hero.ctaCv}
+              <span className="btn-arrow" aria-hidden="true">{dict.hero.downloadIcon}</span>
+            </a>
+          </div>
         </div>
 
-        <div className="home-aside">
-          <div className="home-aside-block">
-            <p className="meta">{dict.a11y.languageSwitcher}</p>
-            <p className="home-aside-value">{dict.home.languageName}</p>
+        <figure className="hero-portrait">
+          <div className="hero-portrait-frame">
+            <Image
+              src="/avatar.jpg"
+              alt={dict.a11y.portraitAlt}
+              width={400}
+              height={400}
+              priority
+              sizes="(max-width: 720px) 72vw, (max-width: 1100px) 32vw, 360px"
+              className="hero-portrait-img"
+            />
           </div>
-          <div className="home-aside-block">
-            <p className="meta">Status</p>
-            <p className="home-aside-value">{dict.home.note}</p>
-          </div>
-          <div className="home-aside-block">
-            <p className="meta">Contact</p>
-            <a className="home-aside-link" href={`mailto:${site.email}`}>
-              {site.email}
-            </a>
+          <figcaption className="meta hero-portrait-caption">
+            {dict.hero.portraitCaption}
+          </figcaption>
+        </figure>
+
+        <div className="hero-scroll">
+          <a
+            className="meta hero-scroll-link"
+            href={`/${lang}#about`}
+            aria-label={dict.a11y.scrollToAbout}
+          >
+            <span className="hero-scroll-line" aria-hidden="true" />
+            {dict.hero.scrollLabel}
+            <span className="hero-scroll-arrow" aria-hidden="true">
+              {dict.hero.scrollIcon}
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <hr className="rule" />
+
+      <section className="section about" id="about" aria-labelledby="about-title">
+        <div className="section-head">
+          <p className="meta section-index">{dict.sectionIndex.about}</p>
+          <p className="meta section-label">{dict.about.label}</p>
+        </div>
+        <div className="section-body">
+          <h2 className="section-title" id="about-title">
+            {dict.about.title}
+          </h2>
+          <div className="about-text">
+            {dict.about.body.map((paragraph) => (
+              <p key={paragraph} className="body-text">
+                {paragraph}
+              </p>
+            ))}
           </div>
         </div>
       </section>
 
       <hr className="rule" />
 
-      <section className="home-sections" aria-label="Sections">
-        {(["about", "experience", "projects", "contact"] as const).map((key) => (
-          <a key={key} className="home-section-link" href={`/${lang}#${key}`} id={key}>
-            <span className="meta home-section-index">{key}</span>
-            <span className="home-section-label">{dict.nav[key]}</span>
+      <section className="section experience" id="experience" aria-labelledby="experience-title">
+        <div className="section-head">
+          <p className="meta section-index">{dict.sectionIndex.experience}</p>
+          <p className="meta section-label">{dict.experience.label}</p>
+        </div>
+        <div className="section-body">
+          <div className="experience-intro">
+            <h2 className="section-title" id="experience-title">
+              {dict.experience.title}
+            </h2>
+            <p className="body-text muted">{dict.experience.note}</p>
+          </div>
+
+          <div className="cases">
+            {dict.experience.items.map((item, index) => (
+              <article key={item.id} className="case">
+                <div className="case-top">
+                  <div className="case-meta">
+                    <p className="meta case-period">{item.period}</p>
+                    <p className="meta case-kind">
+                      {item.kind} · {item.location}
+                    </p>
+                  </div>
+                  <div className="case-main">
+                    <p className="case-company">
+                      <span className="case-company-name">{item.company}</span>
+                    </p>
+                    <h3 className="case-role">{item.role}</h3>
+                    <p className="body-text case-summary">{item.summary}</p>
+
+                    <ul className="case-points">
+                      {item.points.map((point) => (
+                        <li key={point} className="case-point">
+                          <span className="case-point-marker" aria-hidden="true" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <ul className="tag-list" aria-label={dict.a11y.stackList}>
+                      {item.stack.map((tag) => (
+                        <li key={tag} className="tag">
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+
+                    {item.id === "academia" && item.diagram ? (
+                      <R2UploadDiagram
+                        locale={lang}
+                        diagram={item.diagram}
+                        ariaLabel={dict.a11y.r2Diagram}
+                      />
+                    ) : null}
+                  </div>
+                </div>
+                {index < dict.experience.items.length - 1 ? (
+                  <hr className="rule case-divider" />
+                ) : null}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <hr className="rule" />
+
+      <section className="section trajectory" id="trajectory" aria-labelledby="trajectory-title">
+        <div className="section-head">
+          <p className="meta section-index">{dict.sectionIndex.trajectory}</p>
+          <p className="meta section-label">{dict.trajectory.label}</p>
+        </div>
+        <div className="section-body">
+          <h2 className="section-title" id="trajectory-title">
+            {dict.trajectory.educationTitle}
+          </h2>
+
+          <div className="trajectory-grid">
+            <div className="trajectory-block">
+              <article className="edu-card">
+                <p className="meta edu-period">{dict.trajectory.education.period}</p>
+                <h3 className="edu-degree">{dict.trajectory.education.degree}</h3>
+                <p className="edu-school">{dict.trajectory.education.school}</p>
+                <p className="body-text muted edu-detail">{dict.trajectory.education.detail}</p>
+              </article>
+
+              <div className="awards">
+                <p className="meta trajectory-subhead">{dict.trajectory.awardsTitle}</p>
+                <ul className="award-list">
+                  {dict.trajectory.awards.map((award) => (
+                    <li key={award.name} className="award-item">
+                      <p className="award-name">{award.name}</p>
+                      <p className="body-text muted award-detail">{award.detail}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="trajectory-block">
+              <p className="meta trajectory-subhead">{dict.trajectory.stackTitle}</p>
+              <div className="stack-groups">
+                {dict.trajectory.stackGroups.map((group) => (
+                  <div key={group.label} className="stack-group">
+                    <p className="meta stack-label">{group.label}</p>
+                    <ul className="tag-list" aria-label={dict.a11y.stackList}>
+                      {group.items.map((item) => (
+                        <li key={item} className="tag">
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr className="rule" />
+
+      <section className="section placeholder-section" id="projects" aria-labelledby="projects-title">
+        <div className="section-head">
+          <p className="meta section-index">{dict.sectionIndex.projects}</p>
+          <p className="meta section-label">{dict.nav.projects}</p>
+        </div>
+        <div className="section-body">
+          <h2 className="section-title section-title-compact" id="projects-title">
+            {dict.placeholders.projectsTitle}
+          </h2>
+          <p className="body-text muted">{dict.placeholders.projectsNote}</p>
+        </div>
+      </section>
+
+      <hr className="rule" />
+
+      <section className="section placeholder-section contact-section" id="contact" aria-labelledby="contact-title">
+        <div className="section-head">
+          <p className="meta section-index">{dict.sectionIndex.contact}</p>
+          <p className="meta section-label">{dict.nav.contact}</p>
+        </div>
+        <div className="section-body contact-body">
+          <div>
+            <h2 className="section-title section-title-compact" id="contact-title">
+              {dict.placeholders.contactTitle}
+            </h2>
+            <p className="body-text muted">{dict.placeholders.contactNote}</p>
+          </div>
+          <a className="contact-email" href={`mailto:${site.email}`}>
+            {dict.placeholders.contactCta}
           </a>
-        ))}
+        </div>
       </section>
     </main>
   );

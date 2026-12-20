@@ -4,6 +4,7 @@ import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "../globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { ThemeInitScript } from "@/components/theme-init-script";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { isLocale, locales } from "@/lib/i18n/config";
 
@@ -24,18 +25,6 @@ const mono = JetBrains_Mono({
   subsets: ["latin"],
   display: "swap",
 });
-
-const themeScript = `
-(() => {
-  try {
-    const stored = localStorage.getItem("theme");
-    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const theme = stored === "light" || stored === "dark" ? stored : (systemDark ? "dark" : "light");
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.style.colorScheme = theme;
-  } catch {}
-})();
-`;
 
 export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -77,10 +66,8 @@ export default async function LocaleLayout({
       suppressHydrationWarning
       className={`${body.variable} ${display.variable} ${mono.variable}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body>
+        <ThemeInitScript />
         <a className="skip-link" href="#content">
           {dict.a11y.skipToContent}
         </a>

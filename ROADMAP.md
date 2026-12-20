@@ -46,10 +46,10 @@ Objetivos:
 - **Criterio de cierre:** cambio de idioma y tema sin FOUC ni desbordamientos en `1440px` y `390px`.
 
 ## Hito 2 — Hero, Sobre mí, Experiencia (casos de estudio) y Trayectoria
-- [ ] Hero con titular, estado temporal (Summer 2027), foto optimizada (`next/image`) y CTAs.
-- [ ] Sobre mí conciso alineado con las cifras reales del CV.
-- [ ] Casos de estudio privados: **Diveinside SL** y **Academia Oposiciones** (con diagrama SVG limpio/interactivo de subida directa a Cloudflare R2 + fallback CORS).
-- [ ] Educación (UVa, sept. 2023 – jun. 2028; delegado 2 cursos), premios (Cloudflight bronce regional, Ada Byron, ganador Gymkhana UVa + mentor, BEST Skopje 2025) y stack técnico agrupado.
+- [x] Hero con titular, estado temporal (Summer 2027), foto optimizada (`next/image`) y CTAs.
+- [x] Sobre mí conciso alineado con las cifras reales del CV.
+- [x] Casos de estudio privados: **Diveinside SL** y **Academia Oposiciones** (con diagrama SVG limpio/interactivo de subida directa a Cloudflare R2 + fallback CORS).
+- [x] Educación (UVa, sept. 2023 – jun. 2028; delegado 2 cursos), premios (Cloudflight bronce regional, Ada Byron, ganador Gymkhana UVa + mentor, BEST Skopje 2025) y stack técnico agrupado.
 - **Criterio de cierre:** jerarquía editorial clara, cifras coherentes y verificación visual con Playwright CLI.
 
 ## Hito 3 — Proyectos + Animaciones desktop (fluidez en móvil)
@@ -87,5 +87,8 @@ Objetivos:
 ---
 
 ## Notas / Estado
-- Último hito completado: *Hito 1*
-- Siguiente acción: *Hito 2 (detenido a la espera de confirmación)*
+- Último hito completado: *Hito 2*
+- Hito 2 verificado: `pnpm lint`, `tsc --noEmit` y `pnpm build` limpios; `/en` y `/es` revisados en Playwright/Chromium a `1440×900` y `390×844` en modo Día y Noche, con cero overflow horizontal y diagrama R2 legible en móvil.
+- Pulido adicional del Hero: retrato ajustado en Noche con retorno a color solo en hover fino, badge de estado en una línea, pie de foto sin repetir Valladolid, botones con radio sutil y señal de scroll a `#about`; verificado de nuevo en Playwright/Chromium sin overflow horizontal.
+- Corrección de cierre del Hero/tema: script anti-FOUC insertado antes del contenido, variantes Día/Noche sincronizadas, enlace de idioma discreto y CTA/foto ajustados para móvil; `/en` y `/es` verificados en Chromium a `1440×900`, `390×844` y `360×760` en ambos temas, sin errores de consola/red ni overflow horizontal.
+- Siguiente acción: *Hito 3 (detenido a la espera de confirmación)*

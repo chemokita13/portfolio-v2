@@ -21,10 +21,10 @@ export function SiteFooter({ locale, dict }: Props) {
           </a>
           <div className="footer-links">
             <a className="meta footer-link" href={site.github} target="_blank" rel="noreferrer noopener">
-              GitHub
+              {dict.footer.github}
             </a>
             <a className="meta footer-link" href={site.linkedin} target="_blank" rel="noreferrer noopener">
-              LinkedIn
+              {dict.footer.linkedin}
             </a>
           </div>
         </div>

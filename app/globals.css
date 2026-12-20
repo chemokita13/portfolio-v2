@@ -831,7 +831,7 @@ pre {
 
 .award-list {
   list-style: none;
-  padding: 0;
+  padding: 1rem 0 0;
   margin: 0;
   display: grid;
   gap: 1rem;

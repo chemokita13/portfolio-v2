@@ -39,10 +39,10 @@ Objetivos:
 - **Criterio de cierre:** `lint`, typecheck y `build` limpios; `AGENTS.md` y tokens Día/Noche aprobados.
 
 ## Hito 1 — Internacionalización (`en` / `es`), switch Día/Noche y esqueleto
-- [ ] Configurar rutas indexables `/en` y `/es` con `hreflang` recíproco y `<html lang="en|es">` dinámico.
-- [ ] Detección inicial de idioma con override manual en cookie (sin bloquear indexación).
-- [ ] Switch visible **Día / Noche** sin *flash* inicial + selector de idioma (`EN | ES`) que conserve ruta y ancla.
-- [ ] Header/navbar responsive, menú móvil y footer con enlaces verificados (`hola@jmpahino.dev`, GitHub, LinkedIn).
+- [x] Configurar rutas indexables `/en` y `/es` con `hreflang` recíproco y `<html lang="en|es">` dinámico.
+- [x] Detección inicial de idioma con override manual en cookie (sin bloquear indexación).
+- [x] Switch visible **Día / Noche** sin *flash* inicial + selector de idioma (`EN | ES`) que conserve ruta y ancla.
+- [x] Header/navbar responsive, menú móvil y footer con enlaces verificados (`hola@jmpahino.dev`, GitHub, LinkedIn).
 - **Criterio de cierre:** cambio de idioma y tema sin FOUC ni desbordamientos en `1440px` y `390px`.
 
 ## Hito 2 — Hero, Sobre mí, Experiencia (casos de estudio) y Trayectoria
@@ -87,5 +87,5 @@ Objetivos:
 ---
 
 ## Notas / Estado
-- Último hito completado: *(ninguno aún)*
-- Siguiente acción: *Hito 0*
+- Último hito completado: *Hito 1*
+- Siguiente acción: *Hito 2 (detenido a la espera de confirmación)*

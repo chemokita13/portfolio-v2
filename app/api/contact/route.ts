@@ -195,6 +195,9 @@ export async function POST(request: Request) {
   });
   const confirmation = createElement(ContactConfirmationEmail, {
     locale: data.locale,
+    name: data.name,
+    reason: data.reason ? copy.reasons[data.reason] : undefined,
+    reasonLabel: copy.reasonLabel,
   });
 
   let notificationHtml: string;

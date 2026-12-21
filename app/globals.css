@@ -1788,11 +1788,11 @@ pre {
   }
 
   .hero-portrait-frame {
-    aspect-ratio: 1.12 / 1;
+    aspect-ratio: 1 / 1;
   }
 
   .hero-portrait-img {
-    object-position: center 44%;
+    object-position: center;
   }
 
   .section {
@@ -2041,6 +2041,8 @@ pre {
   width: 100%;
   margin-block: clamp(1.75rem, 3.5vw, 2.75rem);
   overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   border-block: 1px solid var(--border);
   background: color-mix(in srgb, var(--bg-elevated) 42%, var(--bg));
 }

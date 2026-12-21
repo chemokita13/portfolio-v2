@@ -366,10 +366,14 @@ export const dictionaries = {
       notificationPreview: "A new message was sent through the contact form.",
       notificationTitle: "New contact message",
       confirmationSubject: "Thanks for getting in touch",
-      confirmationPreview: "Your message has reached José María.",
+      confirmationPreview: "Your message has reached jmpahino.dev.",
       confirmationTitle: "Thanks for your message",
+      confirmationGreeting: "Hi",
       confirmationBody:
-        "Your message has reached me. I'll read it and get back to you as soon as I can.",
+        "I received your message through jmpahino.dev. I'll read it and get back to you as soon as I can.",
+      confirmationFooter:
+        "I read every email myself (no AI secretary yet, just coffee).",
+      confirmationWebsiteLink: "Visit jmpahino.dev",
       errors: {
         invalidSubmission: "Check the form fields and try again.",
         nameRequired: "Enter your name.",
@@ -768,10 +772,14 @@ export const dictionaries = {
       notificationPreview: "Ha llegado un mensaje desde el formulario de contacto.",
       notificationTitle: "Nuevo mensaje de contacto",
       confirmationSubject: "Gracias por contactar",
-      confirmationPreview: "José María ha recibido tu mensaje.",
+      confirmationPreview: "Tu mensaje ha llegado a jmpahino.dev.",
       confirmationTitle: "Gracias por tu mensaje",
+      confirmationGreeting: "Hola",
       confirmationBody:
-        "He recibido tu mensaje. Lo leeré y te responderé lo antes posible.",
+        "He recibido tu mensaje a través de jmpahino.dev. Lo leeré y te responderé lo antes posible.",
+      confirmationFooter:
+        "Leo todos los correos yo mismo (todavía no tengo secretaria IA, solo café).",
+      confirmationWebsiteLink: "Visita jmpahino.dev",
       errors: {
         invalidSubmission: "Revisa los campos del formulario e inténtalo de nuevo.",
         nameRequired: "Escribe tu nombre.",

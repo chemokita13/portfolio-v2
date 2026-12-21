@@ -20,6 +20,8 @@ export const dictionaries = {
       openMenu: "Open menu",
       closeMenu: "Close menu",
       mobileMenu: "Mobile menu",
+      openImage: "Open image",
+      closeImage: "Close image",
       portraitAlt:
         "Portrait of José María Pahino Leibu",
       scrollToAbout: "Scroll to about section",
@@ -102,6 +104,18 @@ export const dictionaries = {
             "AWS KMS",
             "GitHub Actions",
             "PM2",
+          ],
+          media: [
+            {
+              src: "/images/experience/diveinside-dashboard.png",
+              caption: "Assessment dashboard",
+              alt: "Diveinside dashboard with assessment KPIs and wellbeing response charts.",
+            },
+            {
+              src: "/images/experience/diveinside-registro.png",
+              caption: "Resource library",
+              alt: "Diveinside resource library with filters and cards for classroom wellbeing activities.",
+            },
           ],
         },
         {
@@ -368,6 +382,8 @@ export const dictionaries = {
       openMenu: "Abrir menú",
       closeMenu: "Cerrar menú",
       mobileMenu: "Menú móvil",
+      openImage: "Abrir imagen",
+      closeImage: "Cerrar imagen",
       portraitAlt: "Retrato de José María Pahino Leibu",
       scrollToAbout: "Ir a la sección sobre mí",
       languageHint: "Leer esto en inglés",
@@ -449,6 +465,18 @@ export const dictionaries = {
             "AWS KMS",
             "GitHub Actions",
             "PM2",
+          ],
+          media: [
+            {
+              src: "/images/experience/diveinside-dashboard.png",
+              caption: "Panel de evaluaciones",
+              alt: "Panel de Diveinside con indicadores de evaluaciones y gráficas de respuestas de bienestar.",
+            },
+            {
+              src: "/images/experience/diveinside-registro.png",
+              caption: "Biblioteca de recursos",
+              alt: "Biblioteca de recursos de Diveinside con filtros y actividades de bienestar para el aula.",
+            },
           ],
         },
         {

@@ -9,6 +9,7 @@ import { BeRealArchitectureDiagram } from "@/components/bereal-architecture-diag
 import { ProjectPreview } from "@/components/project-preview";
 import { LanguageHint } from "@/components/language-hint";
 import { ContactForm } from "@/components/contact-form";
+import { ExperienceMedia } from "@/components/experience-media";
 
 export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -177,6 +178,13 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
                       />
                     ) : null}
                   </div>
+                  {item.id === "diveinside" ? (
+                    <ExperienceMedia
+                      items={item.media}
+                      openImageLabel={dict.a11y.openImage}
+                      closeImageLabel={dict.a11y.closeImage}
+                    />
+                  ) : null}
                 </div>
                 {index < dict.experience.items.length - 1 ? (
                   <hr className="rule case-divider" />

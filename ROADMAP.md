@@ -48,7 +48,7 @@ Objetivos:
 ## Hito 2 — Hero, Sobre mí, Experiencia (casos de estudio) y Trayectoria
 - [x] Hero con titular, estado temporal (Summer 2027), foto optimizada (`next/image`) y CTAs.
 - [x] Sobre mí conciso alineado con las cifras reales del CV.
-- [x] Casos de estudio privados: **Diveinside SL** y **Academia Oposiciones** (con diagrama SVG limpio/interactivo de subida directa a Cloudflare R2 + fallback CORS).
+- [x] Casos de estudio privados: **Diveinside SL** (capturas editoriales del dashboard y biblioteca de recursos) y **Academia Oposiciones** (solo diagrama SVG limpio/interactivo de subida directa a Cloudflare R2 + fallback CORS).
 - [x] Educación (UVa, sept. 2023 – jun. 2028; delegado 2 cursos), premios (Cloudflight bronce regional, Ada Byron, ganador Gymkhana UVa + mentor, BEST Skopje 2025) y stack técnico agrupado.
 - **Criterio de cierre:** jerarquía editorial clara, cifras coherentes y verificación visual con Playwright CLI.
 
@@ -94,4 +94,5 @@ Objetivos:
 - Hito 4 verificado: `pnpm lint`, `pnpm exec tsc --noEmit` y `pnpm build` limpios. `/en` y `/es` comprobados con Playwright/Chromium en `1440×900` y `390×844`, en Día y Noche: formulario visible, errores de validación localizados, enlaces de correo/CV presentes y cero overflow horizontal. El endpoint devolvió errores Zod `400` y rate limit `429` tras cinco solicitudes; el token de Turnstile de prueba pasó la verificación server-side y la interfaz presentó el error esperado al faltar la configuración de Resend. `/cv.pdf` respondió `200`.
 - El envío real por Resend no se ejecutó: este entorno no tiene `RESEND_API_KEY` ni remitente verificado configurados. Antes de probar entrega real, completar `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (dominio verificado), `CONTACT_TO_EMAIL` y las claves de producción Turnstile; el rate limit actual es en memoria por proceso.
 - Hito 5 verificado: `pnpm lint`, `pnpm exec tsc --noEmit` y `pnpm build` limpios. `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/en`, `/es` y las imágenes OG respondieron `200`; sitemap/XML, tags SSR (`canonical`, `hreflang`, OG, Twitter), JSON-LD y PNG OG de `1200×630` comprobados. `/en` y `/es` comprobados con Playwright en `1440×900` y `390×844`, sin overflow horizontal; no se encontró el correo privado en el HTML ni en `/llms.txt`.
+- Multimedia del caso Diveinside actualizada: capturas PNG de origen `1440×900` sin chrome del navegador; biblioteca de recursos como segunda vista. `/en` y `/es` comprobados en Día/Noche a `1440×900` y `390×844`: grid en escritorio, carrusel `86%` con snap en móvil, lightbox funcional y sin overflow horizontal ni enlaces a la demo. Academia conserva únicamente el SVG de R2.
 - Siguiente hito: *Hito 6 (sin iniciar; sesión detenida tras cerrar el Hito 5).*

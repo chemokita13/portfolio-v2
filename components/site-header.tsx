@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
 import { site } from "@/lib/site";
+import { ActiveSiteNav } from "./active-site-nav";
+import { CommandPalette } from "./command-palette";
 import { LanguageSwitcher } from "./language-switcher";
 import { ThemeToggle } from "./theme-toggle";
 import { MobileMenu } from "./mobile-menu";
@@ -28,22 +30,15 @@ export function SiteHeader({ locale, dict }: Props) {
           <span className="brand-name">{site.handle}</span>
         </Link>
 
-        <nav className="site-nav" aria-label={dict.a11y.mainNav}>
-          {items.map((item) => (
-            <a key={item.key} className="meta nav-link" href={item.href}>
-              {item.label}
-            </a>
-          ))}
-        </nav>
+        <ActiveSiteNav items={items} label={dict.a11y.mainNav} />
 
         <div className="site-controls">
           <LanguageSwitcher locale={locale} label={dict.a11y.languageSwitcher} />
           <ThemeToggle
             toDay={dict.a11y.themeToDay}
             toNight={dict.a11y.themeToNight}
-            dayLabel={dict.theme.day}
-            nightLabel={dict.theme.night}
           />
+          <CommandPalette locale={locale} nav={dict.nav} copy={dict.commandPalette} />
           <MobileMenu
             items={items}
             openLabel={dict.a11y.openMenu}

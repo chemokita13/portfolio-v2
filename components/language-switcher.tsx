@@ -2,39 +2,26 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useSyncExternalStore } from "react";
 import { localeCookieName, locales, type Locale } from "@/lib/i18n/config";
+import { useActiveSection } from "./site-interactions";
 
 type Props = {
   locale: Locale;
   label: string;
 };
 
-function subscribeHash(callback: () => void) {
-  window.addEventListener("hashchange", callback);
-  return () => window.removeEventListener("hashchange", callback);
-}
-
-function getHash() {
-  return window.location.hash;
-}
-
-function getServerHash() {
-  return "";
-}
-
 export function LanguageSwitcher({ locale, label }: Props) {
   const pathname = usePathname();
-  const hash = useSyncExternalStore(subscribeHash, getHash, getServerHash);
+  const activeSection = useActiveSection();
 
   function hrefFor(nextLocale: Locale) {
     const base = pathname ?? `/${locale}`;
     const segments = base.split("/");
     if (segments.length > 1 && locales.includes(segments[1] as Locale)) {
       segments[1] = nextLocale;
-      return `${segments.join("/") || `/${nextLocale}`}${hash}`;
+      return `${segments.join("/") || `/${nextLocale}`}${activeSection ? `#${activeSection}` : ""}`;
     }
-    return `/${nextLocale}${hash}`;
+    return `/${nextLocale}${activeSection ? `#${activeSection}` : ""}`;
   }
 
   function onSelect(nextLocale: Locale) {

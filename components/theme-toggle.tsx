@@ -5,8 +5,6 @@ import { useSyncExternalStore } from "react";
 type Props = {
   toDay: string;
   toNight: string;
-  dayLabel: string;
-  nightLabel: string;
 };
 
 type Theme = "light" | "dark";
@@ -40,7 +38,7 @@ function getServerSnapshot(): Theme {
   return "light";
 }
 
-export function ThemeToggle({ toDay, toNight, dayLabel, nightLabel }: Props) {
+export function ThemeToggle({ toDay, toNight }: Props) {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const mounted = useSyncExternalStore(
     () => () => {},
@@ -68,12 +66,14 @@ export function ThemeToggle({ toDay, toNight, dayLabel, nightLabel }: Props) {
       aria-pressed={mounted ? theme === "dark" : undefined}
       title={label}
     >
-      <span className="theme-toggle-track" aria-hidden="true">
-        <span className="theme-toggle-thumb" />
-      </span>
-      <span className="meta theme-toggle-text" aria-hidden="true">
-        <span className="theme-label theme-label-day">{dayLabel}</span>
-        <span className="theme-label theme-label-night">{nightLabel}</span>
+      <span className="theme-toggle-icons" aria-hidden="true">
+        <svg className="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" focusable="false">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+        </svg>
+        <svg className="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" focusable="false">
+          <path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" />
+        </svg>
       </span>
     </button>
   );

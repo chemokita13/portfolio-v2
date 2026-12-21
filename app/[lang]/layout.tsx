@@ -8,6 +8,7 @@ import { ThemeInitScript } from "@/components/theme-init-script";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { isLocale, locales } from "@/lib/i18n/config";
 import { site } from "@/lib/site";
+import { SiteInteractionsProvider } from "@/components/site-interactions";
 
 const body = Inter({
   variable: "--font-body",
@@ -199,9 +200,11 @@ export default async function LocaleLayout({
         <a className="skip-link" href="#content">
           {dict.a11y.skipToContent}
         </a>
-        <SiteHeader locale={lang} dict={dict} />
-        <div className="site-main">{children}</div>
-        <SiteFooter locale={lang} dict={dict} />
+        <SiteInteractionsProvider consoleMessage={dict.console.message}>
+          <SiteHeader locale={lang} dict={dict} />
+          <div className="site-main">{children}</div>
+          <SiteFooter locale={lang} dict={dict} />
+        </SiteInteractionsProvider>
       </body>
     </html>
   );

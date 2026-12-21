@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useActiveSection } from "./site-interactions";
 
 type Item = { key: string; href: string; label: string };
 
@@ -18,6 +19,7 @@ export function MobileMenu({
   menuLabel,
 }: Props) {
   const [open, setOpen] = useState(false);
+  const activeSection = useActiveSection();
 
   useEffect(() => {
     if (!open) return;
@@ -50,8 +52,9 @@ export function MobileMenu({
             {items.map((item) => (
               <a
                 key={item.key}
-                className="mobile-nav-link"
+                className={`mobile-nav-link${activeSection === item.key ? " is-active" : ""}`}
                 href={item.href}
+                aria-current={activeSection === item.key ? "location" : undefined}
                 onClick={() => setOpen(false)}
               >
                 <span className="meta mobile-nav-index" aria-hidden="true">

@@ -72,9 +72,9 @@ Objetivos:
 - [x] **Criterio de cierre:** contenido clave presente en SSR, sin datos sensibles en metadatos ni `/llms.txt`.
 
 ## Hito 6 — Auditoría de rendimiento, accesibilidad y QA
-- [ ] Revisar LCP, CLS, INP, contraste, navegación con teclado, `aria-label`, `alt` y ausencia de teléfono/correo personal/secretos.
-- [ ] Verificación con Playwright CLI en `1440px`, `1280px` y `390px` en `/en` y `/es` (Día y Noche).
-- [ ] `lint`, typecheck y `build` sin errores críticos.
+- [x] Revisar LCP, CLS, INP, contraste, navegación con teclado, `aria-label`, `alt` y ausencia de teléfono/correo personal/secretos.
+- [x] Verificación con Playwright/Chromium en `1440px`, `1280px` y `390px` en `/en` y `/es` (Día y Noche).
+- [x] `lint`, typecheck y `build` sin errores críticos.
 - **Criterio de cierre:** listo para producción.
 
 ## Hito 7 — Despliegue y posicionamiento real
@@ -87,7 +87,7 @@ Objetivos:
 ---
 
 ## Notas / Estado
-- Último hito completado: *Hito 5*
+- Último hito completado: *Hito 6*
 - Hito 3 verificado: `pnpm lint`, `pnpm exec tsc --noEmit` (tras `pnpm exec next typegen`) y `pnpm build` limpios. `/en` y `/es` comprobados con Playwright/Chromium en `1440×900`, `390×844` y `360×760` para el diagrama, en Día y Noche: cero errores de consola, respuestas 4xx/5xx u overflow horizontal; los textos del SVG caben en su `viewBox` y los cuatro placeholders mantienen proporción 16:9.
 - Open Source presenta `beReal-api` + `BeRealGate` como una historia archivada, con enlaces solo a GitHub y sin las demos retiradas. Las URLs de proyectos están centralizadas; el repositorio de Revolut sigue llamándose `revoluttraquer`. Durante esta comprobación, `tetris.jmpahino.dev` no resolvió desde el entorno, por lo que se muestra un aviso de demo pendiente sin enlace roto.
 - Las revelaciones de scroll son CSS progresivas y las interacciones hover están limitadas a dispositivos con puntero fino; `prefers-reduced-motion` desactiva animaciones, transiciones y elevación.
@@ -95,4 +95,8 @@ Objetivos:
 - El envío real por Resend no se ejecutó: este entorno no tiene `RESEND_API_KEY` ni remitente verificado configurados. Antes de probar entrega real, completar `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (dominio verificado), `CONTACT_TO_EMAIL` y las claves de producción Turnstile; el rate limit actual es en memoria por proceso.
 - Hito 5 verificado: `pnpm lint`, `pnpm exec tsc --noEmit` y `pnpm build` limpios. `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/en`, `/es` y las imágenes OG respondieron `200`; sitemap/XML, tags SSR (`canonical`, `hreflang`, OG, Twitter), JSON-LD y PNG OG de `1200×630` comprobados. `/en` y `/es` comprobados con Playwright en `1440×900` y `390×844`, sin overflow horizontal; no se encontró el correo privado en el HTML ni en `/llms.txt`.
 - Multimedia del caso Diveinside actualizada: capturas PNG de origen `1440×900` sin chrome del navegador; biblioteca de recursos como segunda vista. `/en` y `/es` comprobados en Día/Noche a `1440×900` y `390×844`: grid en escritorio, carrusel `86%` con snap en móvil, lightbox funcional y sin overflow horizontal ni enlaces a la demo. Academia conserva únicamente el SVG de R2.
-- Siguiente hito: *Hito 6 (sin iniciar; sesión detenida tras cerrar el Hito 5).*
+- Hito 6 verificado en esta Pasada 1: pulido del header (iconos de tema, scrollspy y ancla al cambiar idioma), marquee SVG, columnas sticky, interacciones desktop limitadas a `matchMedia`/`requestAnimationFrame`, iconos sociales, paleta de comandos y saludo localizado en consola. `pnpm lint`, `pnpm exec tsc --noEmit` y `pnpm build` limpios.
+- El CLI de Playwright no está instalado en las dependencias del repo; la matriz se ejecutó con el runner Playwright/Chromium compartido, sin añadir tooling.
+- QA local con Chromium en producción: `/en` y `/es`, Día/Noche, `1440×900`, `1280×900` y `390×844`, sin overflow horizontal ni errores `console.error`/`pageerror`; scrollspy, conservación de `#hash`, modo móvil sin variables de ratón, sticky desktop, paleta y `prefers-reduced-motion` comprobados. LCP observado: 140 ms (`en`) y 112 ms (`es`), CLS 0; interacción `PerformanceEventTiming` máxima observada: 32 ms (muestra local, no INP de campo). Contraste mínimo medido: 6.79:1 en Día y 7.54:1 en Noche. Sin nombres accesibles o `alt` vacíos ni coincidencias del correo personal o `tel:` en el código público. `/cv.pdf` respondió `200`.
+- Consola: un único saludo intencionado por carga. Persisten avisos de terceros de Cloudflare Turnstile (`postMessage` por origen local) y de precarga de fuentes; no son errores de consola.
+- Siguiente hito: *Hito 7 (sin iniciar; sesión detenida tras cerrar el Hito 6).*

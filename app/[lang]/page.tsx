@@ -10,6 +10,8 @@ import { ProjectPreview } from "@/components/project-preview";
 import { LanguageHint } from "@/components/language-hint";
 import { ContactForm } from "@/components/contact-form";
 import { ExperienceMedia } from "@/components/experience-media";
+import { TechMarquee } from "@/components/tech-marquee";
+import { EmailIcon, GithubIcon, LinkedInIcon } from "@/components/social-icons";
 
 export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -54,10 +56,12 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
               {dict.hero.ctaContact}
             </a>
             <a className="btn-secondary" href={site.github} target="_blank" rel="noreferrer noopener">
+              <GithubIcon className="social-icon" />
               {dict.hero.ctaGithub}
               <span className="btn-arrow" aria-hidden="true">{dict.hero.externalIcon}</span>
             </a>
             <a className="btn-secondary" href={site.linkedin} target="_blank" rel="noreferrer noopener">
+              <LinkedInIcon className="social-icon" />
               {dict.hero.ctaLinkedin}
               <span className="btn-arrow" aria-hidden="true">{dict.hero.externalIcon}</span>
             </a>
@@ -99,6 +103,8 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
           </a>
         </div>
       </section>
+
+      <TechMarquee label={dict.marquee.label} skills={dict.marquee.skills} />
 
       <hr className="rule" />
 
@@ -408,6 +414,7 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
                   {dict.contact.emailAlternative}
                 </p>
                 <a className="contact-email" href={`mailto:${site.email}`}>
+                  <EmailIcon className="social-icon" />
                   {site.email}
                 </a>
               </div>

@@ -144,9 +144,8 @@ pre {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
   }
 }
 
@@ -1010,8 +1009,421 @@ pre {
   color: var(--text-muted);
 }
 
-.placeholder-section .body-text {
+.projects-section .section-body {
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.projects-intro {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.projects-intro .body-text {
+  max-width: 42rem;
+}
+
+.opensource-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  min-width: 0;
+  padding-block: clamp(1.5rem, 4vw, 2.5rem);
+  border-block: 1px solid var(--border);
+}
+
+.opensource-copy {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.project-kicker {
+  color: var(--accent);
+}
+
+.opensource-title {
+  max-width: 19ch;
+  font-size: clamp(1.65rem, 3vw, 2.55rem);
+  line-height: 1.12;
+}
+
+.opensource-summary,
+.opensource-note {
   max-width: 38rem;
+}
+
+.opensource-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+}
+
+.opensource-status {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.opensource-stars {
+  font-size: 0.72rem;
+}
+
+.opensource-note {
+  font-size: 0.9rem;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 1rem;
+}
+
+.project-link,
+.project-link-pending {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+.project-link {
+  color: var(--accent);
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 0.22em;
+}
+
+.project-link-pending {
+  color: var(--text-muted);
+}
+
+.project-demo-note {
+  color: var(--text-muted);
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.project-link-arrow {
+  display: inline-block;
+  color: inherit;
+}
+
+.bereal-diagram {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(0.55rem, 1.4vw, 1rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--bg-elevated) 64%, var(--bg));
+}
+
+.bereal-diagram-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bereal-node {
+  fill: var(--bg);
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
+.bereal-node-client {
+  fill: color-mix(in srgb, var(--accent) 9%, var(--bg));
+  stroke: var(--accent);
+}
+
+.bereal-node-title {
+  fill: var(--text);
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.bereal-node-subtitle,
+.bereal-node-detail {
+  fill: var(--text-muted);
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 12px;
+}
+
+.bereal-flow-line {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.bereal-arrow-fill {
+  fill: var(--accent);
+}
+
+.personal-projects {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.personal-projects-title {
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  line-height: 1.2;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(0.9rem, 2vw, 1.5rem);
+}
+
+.project-card {
+  grid-column: span 5;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-elevated) 42%, var(--bg));
+}
+
+.project-card-tetris,
+.project-card-digitCnn {
+  grid-column: span 7;
+}
+
+.project-preview {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 9;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.project-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.project-preview-label {
+  position: absolute;
+  z-index: 1;
+  top: 0.65rem;
+  left: 0.65rem;
+  max-width: calc(100% - 1.3rem);
+  padding: 0.25rem 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  color: var(--text-muted);
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.65rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.project-card-copy {
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+  padding: clamp(0.9rem, 2vw, 1.35rem);
+}
+
+.project-card-title {
+  font-size: clamp(1.25rem, 2.4vw, 1.8rem);
+  line-height: 1.15;
+}
+
+.project-card-description {
+  min-height: 3.4em;
+  font-size: 0.93rem;
+}
+
+.project-card .tag {
+  padding: 0.25rem 0.45rem;
+  font-size: 0.67rem;
+}
+
+.project-art-tetris {
+  background-color: var(--bg-elevated);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--border) 62%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--border) 62%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.tetris-board {
+  position: absolute;
+  right: 16%;
+  bottom: -16%;
+  width: 32%;
+  height: 118%;
+  border: 1px solid color-mix(in srgb, var(--text-muted) 50%, transparent);
+  background: color-mix(in srgb, var(--bg) 48%, transparent);
+}
+
+.tetris-block {
+  position: absolute;
+  width: 18%;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--accent-ink) 35%, transparent);
+  background: var(--accent);
+}
+
+.tetris-block-one { left: 28%; bottom: 12%; }
+.tetris-block-two { left: 46%; bottom: 12%; }
+.tetris-block-three { left: 64%; bottom: 12%; }
+.tetris-block-four { left: 46%; bottom: 30%; }
+.tetris-block-five { left: 10%; bottom: 30%; }
+.tetris-block-six { left: 28%; bottom: 30%; }
+.tetris-block-seven { left: 28%; bottom: 48%; }
+
+.project-art-revolutTracker {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 110%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 58%),
+    var(--bg-elevated);
+}
+
+.tracker-device {
+  display: grid;
+  align-content: start;
+  gap: 0.65rem;
+  width: clamp(7rem, 22%, 9rem);
+  height: 91%;
+  padding: 1.2rem 0.75rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--text-muted) 55%, var(--border));
+  border-radius: 1.15rem;
+  background: var(--bg);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--bg) 45%, transparent);
+}
+
+.tracker-device-mark {
+  width: 1.6rem;
+  height: 0.18rem;
+  margin-inline: auto;
+  border-radius: 1rem;
+  background: var(--border);
+}
+
+.tracker-balance {
+  width: 68%;
+  height: 1.4rem;
+  margin-block: 0.65rem 0.25rem;
+  background: color-mix(in srgb, var(--accent) 35%, var(--bg-elevated));
+}
+
+.tracker-line {
+  display: block;
+  width: 72%;
+  height: 0.34rem;
+  border-radius: 1rem;
+  background: var(--border);
+}
+
+.tracker-line-wide { width: 100%; }
+.tracker-line-short { width: 48%; }
+
+.project-art-minecraft {
+  background:
+    linear-gradient(145deg, transparent 42%, color-mix(in srgb, var(--accent) 9%, transparent)),
+    var(--bg-elevated);
+}
+
+.minecraft-blocks {
+  position: absolute;
+  inset: 0;
+}
+
+.minecraft-block {
+  position: absolute;
+  width: clamp(3.5rem, 17%, 6.5rem);
+  aspect-ratio: 1;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: var(--accent);
+}
+
+.minecraft-block-back {
+  top: 16%;
+  left: 49%;
+  opacity: 0.38;
+}
+
+.minecraft-block-left {
+  top: 36%;
+  left: 36%;
+  opacity: 0.68;
+}
+
+.minecraft-block-right {
+  top: 47%;
+  left: 55%;
+  background: color-mix(in srgb, var(--accent) 60%, var(--text));
+}
+
+.project-art-digitCnn {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 30% 45%, color-mix(in srgb, var(--accent) 10%, transparent) 0 2px, transparent 2.5px) 0 0 / 18px 18px,
+    var(--bg-elevated);
+}
+
+.cnn-sketch {
+  width: min(94%, 35rem);
+  height: 90%;
+  overflow: visible;
+}
+
+.cnn-grid-cell {
+  fill: color-mix(in srgb, var(--bg) 60%, var(--bg-elevated));
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.cnn-digit-stroke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cnn-flow-line {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cnn-probability-track {
+  fill: var(--border);
+}
+
+.cnn-probability-fill {
+  fill: var(--accent);
+}
+
+.cnn-probability-secondary {
+  opacity: 0.58;
+}
+
+.cnn-probability-tertiary {
+  opacity: 0.32;
 }
 
 .contact-body {
@@ -1080,6 +1492,20 @@ pre {
 
   .trajectory-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .opensource-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-card,
+  .project-card-tetris,
+  .project-card-digitCnn {
+    grid-column: span 1;
   }
 }
 
@@ -1176,6 +1602,18 @@ pre {
     gap: 1.25rem;
   }
 
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-card-description {
+    min-height: 0;
+  }
+
+  .bereal-diagram {
+    padding: 0.45rem;
+  }
+
   .footer-right {
     justify-items: start;
   }
@@ -1241,6 +1679,55 @@ pre {
 
   .hero-scroll-link:hover .hero-scroll-line {
     background: var(--accent);
+  }
+
+  .project-card {
+    transition: transform 180ms ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+  }
+
+  .project-link-arrow {
+    transition: transform 180ms ease;
+  }
+
+  .project-link:hover .project-link-arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card:hover {
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes project-reveal {
+      from {
+        opacity: 0.55;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .opensource-feature,
+    .project-card {
+      animation-name: project-reveal;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
   }
 }
 

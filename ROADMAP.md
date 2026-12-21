@@ -53,9 +53,9 @@ Objetivos:
 - **Criterio de cierre:** jerarquía editorial clara, cifras coherentes y verificación visual con Playwright CLI.
 
 ## Hito 3 — Proyectos + Animaciones desktop (fluidez en móvil)
-- [ ] Orden editorial: Open Source (`beReal-api` + `BeRealGate`) → Personales (`tetris`, `revolut-tracker`, Minecraft React+Three.js, CNN dígitos TensorFlow).
-- [ ] Tarjetas con capturas `next/image` (aspect ratio fijo, `sizes`, cero CLS) o placeholders editoriales limpios si falta alguna imagen.
-- [ ] Hover avanzado solo en `@media (hover: hover) and (pointer: fine)`, propiedades GPU (`transform`, `opacity`, `clip-path`), respeto a `prefers-reduced-motion`, Server Components por defecto.
+- [x] Orden editorial: Open Source (`beReal-api` + `BeRealGate`) → Personales (`tetris`, `revolut-tracker`, Minecraft React+Three.js, CNN dígitos TensorFlow).
+- [x] Tarjetas con capturas `next/image` (aspect ratio fijo, `sizes`, cero CLS) o placeholders editoriales limpios si falta alguna imagen.
+- [x] Hover avanzado solo en `@media (hover: hover) and (pointer: fine)`, propiedades GPU (`transform`, `opacity`, `clip-path`), respeto a `prefers-reduced-motion`, Server Components por defecto.
 - **Criterio de cierre:** animaciones finas en escritorio y cero *jank* ni *hover pegado* en móvil.
 
 ## Hito 4 — Formulario de contacto (`Resend` + `Turnstile`) y CV
@@ -87,8 +87,8 @@ Objetivos:
 ---
 
 ## Notas / Estado
-- Último hito completado: *Hito 2*
-- Hito 2 verificado: `pnpm lint`, `tsc --noEmit` y `pnpm build` limpios; `/en` y `/es` revisados en Playwright/Chromium a `1440×900` y `390×844` en modo Día y Noche, con cero overflow horizontal y diagrama R2 legible en móvil.
-- Pulido adicional del Hero: retrato ajustado en Noche con retorno a color solo en hover fino, badge de estado en una línea, pie de foto sin repetir Valladolid, botones con radio sutil y señal de scroll a `#about`; verificado de nuevo en Playwright/Chromium sin overflow horizontal.
-- Corrección de cierre del Hero/tema: script anti-FOUC insertado antes del contenido, variantes Día/Noche sincronizadas, enlace de idioma discreto y CTA/foto ajustados para móvil; `/en` y `/es` verificados en Chromium a `1440×900`, `390×844` y `360×760` en ambos temas, sin errores de consola/red ni overflow horizontal.
-- Siguiente acción: *Hito 3 (detenido a la espera de confirmación)*
+- Último hito completado: *Hito 3*
+- Hito 3 verificado: `pnpm lint`, `pnpm exec tsc --noEmit` (tras `pnpm exec next typegen`) y `pnpm build` limpios. `/en` y `/es` comprobados con Playwright/Chromium en `1440×900`, `390×844` y `360×760` para el diagrama, en Día y Noche: cero errores de consola, respuestas 4xx/5xx u overflow horizontal; los textos del SVG caben en su `viewBox` y los cuatro placeholders mantienen proporción 16:9.
+- Open Source presenta `beReal-api` + `BeRealGate` como una historia archivada, con enlaces solo a GitHub y sin las demos retiradas. Las URLs de proyectos están centralizadas; el repositorio de Revolut sigue llamándose `revoluttraquer`. Durante esta comprobación, `tetris.jmpahino.dev` no resolvió desde el entorno, por lo que se muestra un aviso de demo pendiente sin enlace roto.
+- Las revelaciones de scroll son CSS progresivas y las interacciones hover están limitadas a dispositivos con puntero fino; `prefers-reduced-motion` desactiva animaciones, transiciones y elevación.
+- Siguiente hito: *Hito 4 (sin iniciar; sesión detenida tras cerrar el Hito 3).*

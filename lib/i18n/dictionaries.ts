@@ -25,6 +25,8 @@ export const dictionaries = {
       languageHint: "Read this in Spanish",
       r2Diagram:
         "Diagram of the direct video upload flow to Cloudflare R2 with presigned URLs and automatic backend proxy fallback on CORS failure",
+      beRealDiagram:
+        "Architecture flow from Android APK reverse engineering to HTTP endpoints, the beReal-api NestJS service, and the BeRealGate Next.js client",
       stackList: "Technology stack",
     },
     nav: {
@@ -208,10 +210,81 @@ export const dictionaries = {
         },
       ],
     },
+    projects: {
+      title: "Selected projects",
+      intro:
+        "Open-source systems, a game built from first principles, and experiments in interaction and machine learning.",
+      openSource: {
+        label: "Open source",
+        title: "One social product, two sides of the same system",
+        summary:
+          "beReal-api exposed the service; BeRealGate turned it into a web client. Together, they trace the work from reverse engineering through an API to a usable interface.",
+        stars: "~100 GitHub stars (84 + 18)",
+        status: "Archived",
+        statusNote:
+          "The Fly.io API and Vercel client demos were retired as the original API evolved. Both repositories remain available on GitHub.",
+        links: [
+          { id: "berealApi", label: "beReal-api repository" },
+          { id: "berealGate", label: "BeRealGate repository" },
+        ],
+        stack: ["NestJS", "TypeScript", "Docker", "Swagger", "Next.js"],
+        diagram: {
+          ariaLabel:
+            "Architecture flow from an Android APK through HTTP traffic and endpoints to beReal-api and its BeRealGate client",
+          android: "Android APK",
+          reverseEngineering: "Reverse engineering",
+          traffic: "HTTP traffic",
+          endpoints: "Endpoints",
+          api: "beReal-api",
+          apiStack: "NestJS · TypeScript",
+          apiTools: "Docker · Swagger",
+          client: "BeRealGate",
+          clientStack: "Next.js",
+        },
+      },
+      personalTitle: "Personal projects",
+      actions: {
+        repository: "View repository",
+        repositoryPending: "Repository link pending",
+        demo: "Open demo",
+        demoPending: "Demo not deployed yet",
+      },
+      personal: [
+        {
+          id: "tetris",
+          title: "tetris",
+          description:
+            "A Tetris game built from scratch with React, TypeScript, and Vite.",
+          category: "Game",
+          stack: ["React", "TypeScript", "Vite"],
+        },
+        {
+          id: "revolutTracker",
+          title: "revolut-tracker",
+          description:
+            "A native Android app built with Kotlin, MVVM, Retrofit, Coroutines, and StateFlow.",
+          category: "Android",
+          stack: ["Kotlin", "MVVM", "Retrofit", "Coroutines", "StateFlow"],
+        },
+        {
+          id: "minecraft",
+          title: "Minecraft in React + Three.js",
+          description:
+            "An interactive browser prototype for building with blocks and textures in 3D.",
+          category: "3D",
+          stack: ["React", "Three.js", "WebGL"],
+        },
+        {
+          id: "digitCnn",
+          title: "Handwritten digit recognition",
+          description:
+            "A TensorFlow convolutional neural network that recognises handwritten digits drawn on an HTML canvas.",
+          category: "ML",
+          stack: ["TensorFlow", "CNN", "HTML canvas"],
+        },
+      ],
+    },
     placeholders: {
-      projectsTitle: "Selected work",
-      projectsNote:
-        "Case studies and open-source projects are coming in the next milestone.",
       contactTitle: "Let's talk",
       contactNote:
         "The contact form is coming next. For now, the fastest way to reach me is by email.",
@@ -254,6 +327,8 @@ export const dictionaries = {
       languageHint: "Leer esto en inglés",
       r2Diagram:
         "Diagrama del flujo de subida directa de vídeo a Cloudflare R2 con URL prefirmada y fallback automático por proxy backend ante un fallo de CORS",
+      beRealDiagram:
+        "Flujo de arquitectura desde la ingeniería inversa de una APK Android hasta el tráfico HTTP y sus endpoints, la API beReal-api con NestJS y el cliente BeRealGate con Next.js",
       stackList: "Stack tecnológico",
     },
     nav: {
@@ -438,10 +513,81 @@ export const dictionaries = {
         },
       ],
     },
+    projects: {
+      title: "Proyectos seleccionados",
+      intro:
+        "Sistemas open source, un juego construido desde cero y experimentos de interacción y aprendizaje automático.",
+      openSource: {
+        label: "Open source",
+        title: "Un producto social, dos caras del mismo sistema",
+        summary:
+          "beReal-api expuso el servicio y BeRealGate lo convirtió en un cliente web. Juntos recorren el trabajo desde la ingeniería inversa hasta una API y una interfaz usable.",
+        stars: "~100 estrellas en GitHub (84 + 18)",
+        status: "Archivado",
+        statusNote:
+          "Las demos de la API en Fly.io y del cliente en Vercel se retiraron al evolucionar la API original. Ambos repositorios siguen disponibles en GitHub.",
+        links: [
+          { id: "berealApi", label: "Repositorio beReal-api" },
+          { id: "berealGate", label: "Repositorio BeRealGate" },
+        ],
+        stack: ["NestJS", "TypeScript", "Docker", "Swagger", "Next.js"],
+        diagram: {
+          ariaLabel:
+            "Flujo de arquitectura desde una APK Android, pasando por tráfico HTTP y endpoints, hasta beReal-api y su cliente BeRealGate",
+          android: "APK Android",
+          reverseEngineering: "Ingeniería inversa",
+          traffic: "Tráfico HTTP",
+          endpoints: "Endpoints",
+          api: "beReal-api",
+          apiStack: "NestJS · TypeScript",
+          apiTools: "Docker · Swagger",
+          client: "BeRealGate",
+          clientStack: "Next.js",
+        },
+      },
+      personalTitle: "Proyectos personales",
+      actions: {
+        repository: "Ver repositorio",
+        repositoryPending: "Enlace al repositorio pendiente",
+        demo: "Abrir demo",
+        demoPending: "Demo aún no desplegada",
+      },
+      personal: [
+        {
+          id: "tetris",
+          title: "tetris",
+          description:
+            "Un Tetris construido desde cero con React, TypeScript y Vite.",
+          category: "Juego",
+          stack: ["React", "TypeScript", "Vite"],
+        },
+        {
+          id: "revolutTracker",
+          title: "revolut-tracker",
+          description:
+            "Una app nativa para Android desarrollada con Kotlin, MVVM, Retrofit, Coroutines y StateFlow.",
+          category: "Android",
+          stack: ["Kotlin", "MVVM", "Retrofit", "Coroutines", "StateFlow"],
+        },
+        {
+          id: "minecraft",
+          title: "Minecraft con React + Three.js",
+          description:
+            "Un prototipo interactivo en el navegador para construir en 3D con bloques y texturas.",
+          category: "3D",
+          stack: ["React", "Three.js", "WebGL"],
+        },
+        {
+          id: "digitCnn",
+          title: "Reconocimiento de dígitos escritos a mano",
+          description:
+            "Una red neuronal convolucional con TensorFlow que reconoce dígitos dibujados a mano en un canvas HTML.",
+          category: "ML",
+          stack: ["TensorFlow", "CNN", "canvas HTML"],
+        },
+      ],
+    },
     placeholders: {
-      projectsTitle: "Trabajo seleccionado",
-      projectsNote:
-        "Los casos de estudio y proyectos open-source llegan en el siguiente hito.",
       contactTitle: "Hablemos",
       contactNote:
         "El formulario de contacto llega en el siguiente hito. Por ahora, la forma más rápida de contactarme es por correo.",

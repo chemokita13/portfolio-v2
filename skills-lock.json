@@ -1,14 +1,14 @@
 {
   "skills": {
     "agent-email-inbox": {
-      "commit": "e37e4c923229999704626da79891910c1e28a9b8",
+      "commit": "b4409c4884fcfd2591a796d5d4e23ec1fb9473be",
       "computedHash": "4d2edf2930df3e274d04923ac18261be5d2a36839ef67823b6fa6e1a30575e1d",
       "skillPath": "skills/agent-email-inbox/SKILL.md",
       "source": "resend/resend-skills",
       "sourceType": "github"
     },
     "email-best-practices": {
-      "commit": "e37e4c923229999704626da79891910c1e28a9b8",
+      "commit": "b4409c4884fcfd2591a796d5d4e23ec1fb9473be",
       "computedHash": "9618340453f52b03987949227de251a953af1d47bf505975fce1f55032fb3451",
       "skillPath": "skills/email-best-practices/SKILL.md",
       "source": "resend/resend-skills",
@@ -22,22 +22,22 @@
       "sourceType": "github"
     },
     "react-email": {
-      "commit": "e37e4c923229999704626da79891910c1e28a9b8",
+      "commit": "b4409c4884fcfd2591a796d5d4e23ec1fb9473be",
       "computedHash": "51cb2479b8c98641bfd1e69e2260f53f5fad251ed2d8e7a0c3138e8899b3d4b3",
       "skillPath": "skills/react-email/SKILL.md",
       "source": "resend/resend-skills",
       "sourceType": "github"
     },
     "resend": {
-      "commit": "e37e4c923229999704626da79891910c1e28a9b8",
-      "computedHash": "f495badee89f1dee0261f153d39180e75193f07fb5b2cc58d03d7e8fddcd9748",
+      "commit": "b4409c4884fcfd2591a796d5d4e23ec1fb9473be",
+      "computedHash": "7db01d5e925277a93494891b4d3b501ae694222d4829c9be23687dadaf2f963a",
       "skillPath": "skills/resend/SKILL.md",
       "source": "resend/resend-skills",
       "sourceType": "github"
     },
     "resend-cli": {
-      "commit": "e37e4c923229999704626da79891910c1e28a9b8",
-      "computedHash": "39079e008a42eb9c84ea69c7b18c00a5d3c9e4b3d20d921a3777ca426143aa21",
+      "commit": "b4409c4884fcfd2591a796d5d4e23ec1fb9473be",
+      "computedHash": "a180bc89c0c43d1e96d1600a9d93c9d9d278a67c80739b5ae1c0d94740b0de9f",
       "skillPath": "skills/resend-cli/SKILL.md",
       "source": "resend/resend-skills",
       "sourceType": "github"

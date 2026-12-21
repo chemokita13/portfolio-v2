@@ -3,7 +3,10 @@ import { notFound } from "next/navigation";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { isLocale } from "@/lib/i18n/config";
 import { site } from "@/lib/site";
+import { projectUrls } from "@/lib/projects";
 import { R2UploadDiagram } from "@/components/r2-upload-diagram";
+import { BeRealArchitectureDiagram } from "@/components/bereal-architecture-diagram";
+import { ProjectPreview } from "@/components/project-preview";
 import { LanguageHint } from "@/components/language-hint";
 
 export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
@@ -240,16 +243,140 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
 
       <hr className="rule" />
 
-      <section className="section placeholder-section" id="projects" aria-labelledby="projects-title">
+      <section className="section projects-section" id="projects" aria-labelledby="projects-title">
         <div className="section-head">
           <p className="meta section-index">{dict.sectionIndex.projects}</p>
           <p className="meta section-label">{dict.nav.projects}</p>
         </div>
         <div className="section-body">
-          <h2 className="section-title section-title-compact" id="projects-title">
-            {dict.placeholders.projectsTitle}
-          </h2>
-          <p className="body-text muted">{dict.placeholders.projectsNote}</p>
+          <div className="projects-intro">
+            <h2 className="section-title section-title-compact" id="projects-title">
+              {dict.projects.title}
+            </h2>
+            <p className="body-text muted">{dict.projects.intro}</p>
+          </div>
+
+          <article className="opensource-feature" aria-labelledby="opensource-title">
+            <div className="opensource-copy">
+              <p className="meta project-kicker">{dict.projects.openSource.label}</p>
+              <h3 className="opensource-title" id="opensource-title">
+                {dict.projects.openSource.title}
+              </h3>
+              <p className="body-text opensource-summary">
+                {dict.projects.openSource.summary}
+              </p>
+              <div className="opensource-status-row">
+                <span className="opensource-status">
+                  {dict.projects.openSource.status}
+                </span>
+                <span className="meta opensource-stars">
+                  {dict.projects.openSource.stars}
+                </span>
+              </div>
+              <p className="body-text muted opensource-note">
+                {dict.projects.openSource.statusNote}
+              </p>
+              <ul className="tag-list" aria-label={dict.a11y.stackList}>
+                {dict.projects.openSource.stack.map((tag) => (
+                  <li key={tag} className="tag">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+              <div className="project-links opensource-links">
+                {dict.projects.openSource.links.map((link) => (
+                  <a
+                    key={link.id}
+                    className="project-link"
+                    href={projectUrls.openSource[link.id]}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    {link.label}
+                    <span className="project-link-arrow" aria-hidden="true">
+                      {dict.hero.externalIcon}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+            <BeRealArchitectureDiagram
+              diagram={dict.projects.openSource.diagram}
+            />
+          </article>
+
+          <div className="personal-projects" aria-labelledby="personal-projects-title">
+            <h3 className="personal-projects-title" id="personal-projects-title">
+              {dict.projects.personalTitle}
+            </h3>
+            <div className="project-grid">
+              {dict.projects.personal.map((project) => {
+                const urls = projectUrls.personal[project.id];
+
+                return (
+                  <article
+                    key={project.id}
+                    className={`project-card project-card-${project.id}`}
+                    aria-labelledby={`project-title-${project.id}`}
+                  >
+                    <ProjectPreview project={project} />
+                    <div className="project-card-copy">
+                      <h4 className="project-card-title" id={`project-title-${project.id}`}>
+                        {project.title}
+                      </h4>
+                      <p className="body-text muted project-card-description">
+                        {project.description}
+                      </p>
+                      <ul className="tag-list" aria-label={dict.a11y.stackList}>
+                        {project.stack.map((tag) => (
+                          <li key={tag} className="tag">
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="project-links">
+                        {urls.repository ? (
+                          <a
+                            className="project-link"
+                            href={urls.repository}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                          >
+                            {dict.projects.actions.repository}
+                            <span className="project-link-arrow" aria-hidden="true">
+                              {dict.hero.externalIcon}
+                            </span>
+                          </a>
+                        ) : (
+                          <span className="project-link-pending">
+                            {dict.projects.actions.repositoryPending}
+                          </span>
+                        )}
+                        {urls.demo && urls.demoAvailable !== false ? (
+                          <a
+                            className="project-link"
+                            href={urls.demo}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                          >
+                            {dict.projects.actions.demo}
+                            <span className="project-link-arrow" aria-hidden="true">
+                              {dict.hero.externalIcon}
+                            </span>
+                          </a>
+                        ) : null}
+                      </div>
+                      {urls.demo && urls.demoAvailable === false ? (
+                        <p className="project-demo-note">
+                          {dict.projects.actions.demoPending}
+                        </p>
+                      ) : null}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 

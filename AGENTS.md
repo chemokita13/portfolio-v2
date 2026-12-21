@@ -27,3 +27,4 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - **Contact security:** Enforce server-side Cloudflare Turnstile verification, honeypot, `zod` validation, basic rate limiting, and Resend notifications/confirmations without echoing arbitrary user HTML/links.
 - **Assets & env:** Canonical public assets are `/avatar.jpg` and `/cv.pdf`. Keep `.env.example` as the only env template; never commit real secrets or `.env` values.
 - **Verification:** Run `lint`, typecheck, and `build`, plus Playwright CLI checks on desktop (`1440px`) and mobile (`390px`).
+- **Styling:** Keep using semantic CSS classes and theme variables in `app/globals.css` (do NOT mix in Tailwind utility classes for new sections).

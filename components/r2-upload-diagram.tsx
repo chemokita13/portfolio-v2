@@ -27,6 +27,7 @@ function SequenceSvg({ diagram, ariaLabel, idPrefix }: SequenceSvgProps) {
     <svg
       className="r2-diagram"
       viewBox="0 0 1000 760"
+      preserveAspectRatio="xMidYMid meet"
       role="img"
       aria-label={ariaLabel}
       xmlns="http://www.w3.org/2000/svg"

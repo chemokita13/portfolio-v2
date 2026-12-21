@@ -12,6 +12,8 @@ import { ContactForm } from "@/components/contact-form";
 import { ExperienceMedia } from "@/components/experience-media";
 import { TechMarquee } from "@/components/tech-marquee";
 import { EmailIcon, GithubIcon, LinkedInIcon } from "@/components/social-icons";
+import { EditorialMargin } from "@/components/editorial-margin";
+import { RevealArticle, RevealSection } from "@/components/scroll-reveal";
 
 function renderHighlights(text: string, phrases: readonly string[]) {
   if (!phrases.length) return text;
@@ -134,7 +136,7 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
 
       <hr className="rule" />
 
-      <section className="section about" id="about" aria-labelledby="about-title">
+      <RevealSection className="section about" id="about" aria-labelledby="about-title">
         <div className="section-head">
           <p className="meta section-index">{dict.sectionIndex.about}</p>
           <p className="meta section-label">{dict.about.label}</p>
@@ -154,11 +156,11 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
             ))}
           </div>
         </div>
-      </section>
+      </RevealSection>
 
       <hr className="rule" />
 
-      <section className="section experience" id="experience" aria-labelledby="experience-title">
+      <RevealSection className="section experience" id="experience" aria-labelledby="experience-title">
         <div className="section-head">
           <p className="meta section-index">{dict.sectionIndex.experience}</p>
           <p className="meta section-label">{dict.experience.label}</p>
@@ -173,7 +175,7 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
 
           <div className="cases">
             {dict.experience.items.map((item, index) => (
-              <article key={item.id} className="case">
+              <RevealArticle key={item.id} className="case">
                 <div className="case-top">
                   <div className="case-meta">
                     <p className="meta case-period">{item.period}</p>
@@ -200,6 +202,22 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
                               item.highlights.points[pointIndex] ?? [],
                             )}
                           </span>
+                          {dict.experience.marginNotes
+                            .filter(
+                              (note) =>
+                                note.itemId === item.id &&
+                                note.pointIndex === pointIndex,
+                            )
+                            .map((note) => (
+                              <span
+                                key={note.itemId}
+                                className="experience-margin-note"
+                                aria-hidden="true"
+                              >
+                                {"// "}
+                                {note.text}
+                              </span>
+                            ))}
                         </li>
                       ))}
                     </ul>
@@ -230,15 +248,15 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
                 {index < dict.experience.items.length - 1 ? (
                   <hr className="rule case-divider" />
                 ) : null}
-              </article>
+              </RevealArticle>
             ))}
           </div>
         </div>
-      </section>
+      </RevealSection>
 
       <hr className="rule" />
 
-      <section className="section trajectory" id="trajectory" aria-labelledby="trajectory-title">
+      <RevealSection className="section trajectory" id="trajectory" aria-labelledby="trajectory-title">
         <div className="section-head">
           <p className="meta section-index">{dict.sectionIndex.trajectory}</p>
           <p className="meta section-label">{dict.trajectory.label}</p>
@@ -289,11 +307,11 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
             </div>
           </div>
         </div>
-      </section>
+      </RevealSection>
 
       <hr className="rule" />
 
-      <section className="section projects-section" id="projects" aria-labelledby="projects-title">
+      <RevealSection className="section projects-section" id="projects" aria-labelledby="projects-title">
         <div className="section-head">
           <p className="meta section-index">{dict.sectionIndex.projects}</p>
           <p className="meta section-label">{dict.nav.projects}</p>
@@ -428,11 +446,11 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
             </div>
           </div>
         </div>
-      </section>
+      </RevealSection>
 
       <hr className="rule" />
 
-      <section className="section contact-section" id="contact" aria-labelledby="contact-title">
+      <RevealSection className="section contact-section" id="contact" aria-labelledby="contact-title">
         <div className="section-head">
           <p className="meta section-index">{dict.sectionIndex.contact}</p>
           <p className="meta section-label">{dict.nav.contact}</p>
@@ -463,7 +481,8 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
           </div>
           <ContactForm locale={lang} copy={dict.contact} />
         </div>
-      </section>
+      </RevealSection>
+      <EditorialMargin />
     </main>
   );
 }

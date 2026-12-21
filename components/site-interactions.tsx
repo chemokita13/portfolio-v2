@@ -181,40 +181,6 @@ export function SiteInteractionsProvider({
     return () => cleanups.forEach((cleanup) => cleanup());
   }, [pathname]);
 
-  useEffect(() => {
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      !("IntersectionObserver" in window)
-    ) {
-      return;
-    }
-
-    const targets = Array.from(
-      document.querySelectorAll<HTMLElement>(".section, .case"),
-    );
-    if (!targets.length) return;
-
-    document.documentElement.classList.add("has-scroll-reveal");
-    targets.forEach((target) => target.setAttribute("data-reveal-pending", ""));
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.removeAttribute("data-reveal-pending");
-          observer.unobserve(entry.target);
-        });
-      },
-      { rootMargin: "0px 0px -4% 0px" },
-    );
-    targets.forEach((target) => observer.observe(target));
-
-    return () => {
-      observer.disconnect();
-      targets.forEach((target) => target.removeAttribute("data-reveal-pending"));
-    };
-  }, [pathname]);
-
   return (
     <ActiveSectionContext.Provider value={activeSection}>
       {children}

@@ -123,6 +123,11 @@ export const dictionaries = {
       label: "Experience",
       title: "Private work, told as case studies.",
       note: "Private codebases and sensitive data stay private. These summaries focus on the problem, the system, and the outcome.",
+      marginNotes: [
+        { itemId: "diveinside", pointIndex: 3, text: "zero data leaks" },
+        { itemId: "diveinside", pointIndex: 4, text: "Friday deploys? Never." },
+        { itemId: "academia", pointIndex: 1, text: "yes, a custom parser" },
+      ],
       items: [
         {
           id: "diveinside",
@@ -560,6 +565,11 @@ export const dictionaries = {
       label: "Experiencia",
       title: "Trabajo privado, contado como casos de estudio.",
       note: "El código privado y los datos sensibles se quedan en privado. Estos resúmenes se centran en el problema, el sistema y el resultado.",
+      marginNotes: [
+        { itemId: "diveinside", pointIndex: 3, text: "cero datos filtrados" },
+        { itemId: "diveinside", pointIndex: 4, text: "¿desplegar en viernes? nunca" },
+        { itemId: "academia", pointIndex: 1, text: "sí, parser propio" },
+      ],
       items: [
         {
           id: "diveinside",

@@ -426,6 +426,25 @@ pre {
   flex: 0 0 auto;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-status-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 12%, transparent);
+      opacity: 1;
+    }
+
+    50% {
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent);
+      opacity: 0.82;
+    }
+  }
+
+  .hero-status-dot {
+    animation: hero-status-pulse 3.2s ease-in-out infinite;
+  }
+}
+
 .hero-status-text {
   display: inline-flex;
   align-items: center;
@@ -586,6 +605,27 @@ pre {
   scroll-margin-top: 5.5rem;
 }
 
+html.has-scroll-reveal .section,
+html.has-scroll-reveal .case {
+  transition:
+    opacity 520ms ease,
+    transform 520ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.section[data-reveal-pending],
+.case[data-reveal-pending] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section[data-reveal-pending],
+  .case[data-reveal-pending] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .section-head {
   display: grid;
   align-content: start;
@@ -620,6 +660,13 @@ pre {
   max-width: 48rem;
   font-size: 1rem;
   line-height: 1.75;
+}
+
+.body-text strong,
+.hero-status strong,
+.case-point strong {
+  color: var(--text);
+  font-weight: 600;
 }
 
 .body-text.muted {
@@ -933,12 +980,24 @@ pre {
 .r2-figure-head {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 1rem;
 }
 
 .r2-figure-label {
   color: var(--text);
+}
+
+.r2-expand {
+  border: 0;
+  padding: 0.25rem 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
 }
 
 .r2-diagram-wrap {
@@ -953,10 +1012,14 @@ pre {
 .r2-diagram {
   display: block;
   width: 100%;
-  max-width: 480px;
+  max-width: 100%;
   height: auto;
-  min-width: 0;
+  min-width: 860px;
   margin-inline: auto;
+}
+
+.r2-lane {
+  fill: color-mix(in srgb, var(--bg-elevated) 35%, transparent);
 }
 
 .r2-node {
@@ -973,14 +1036,14 @@ pre {
 .r2-node-label {
   fill: var(--text);
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  font-size: 13px;
+  font-size: 15px;
   letter-spacing: -0.01em;
 }
 
 .r2-node-sub {
   fill: var(--text-muted);
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .r2-section-label {
@@ -990,68 +1053,90 @@ pre {
   letter-spacing: 0.01em;
 }
 
-.r2-muted {
-  fill: color-mix(in srgb, var(--text) 85%, var(--text-muted));
-  color: color-mix(in srgb, var(--text) 85%, var(--text-muted));
-}
-
 .r2-divider {
   stroke: var(--border);
   stroke-width: 1;
 }
 
-.r2-line {
+.r2-lifeline {
+  stroke: var(--border);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 6;
+}
+
+.r2-sequence-line {
   stroke: var(--text-muted);
   stroke-width: 1.5;
 }
 
-.r2-line-accent {
+.r2-sequence-line-primary {
   stroke: var(--accent);
-  stroke-width: 2;
+  stroke-width: 1.8;
+  stroke-dasharray: 3 8;
 }
 
-.r2-line-muted {
+.r2-sequence-line-fallback {
   stroke: var(--text-muted);
-  stroke-dasharray: 4 4;
-}
-
-.r2-arrow-fill {
-  fill: var(--text-muted);
+  stroke-dasharray: 5 5;
 }
 
 .r2-arrow-fill-muted {
   fill: var(--text-muted);
-  opacity: 0.75;
+}
+
+.r2-arrow-fill-primary {
+  fill: var(--accent);
 }
 
 .r2-step {
   fill: var(--text);
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
-  font-size: 11px;
+  font-size: 12px;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-linejoin: round;
+  stroke-width: 5px;
 }
 
 .r2-step-accent {
   fill: var(--accent);
 }
 
-.r2-badge {
-  fill: color-mix(in srgb, var(--accent) 12%, var(--bg));
-  stroke: var(--accent);
-  stroke-width: 1;
+.r2-step-route {
+  font-size: 10px;
 }
 
-.r2-badge-text {
-  fill: var(--text);
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
-  font-size: 11px;
-}
-
-.r2-dot {
+.r2-step-muted {
   fill: var(--text-muted);
 }
 
-.r2-dot-accent {
-  fill: var(--accent);
+.r2-fallback-box {
+  fill: color-mix(in srgb, var(--bg-elevated) 65%, transparent);
+  stroke: var(--border);
+  stroke-dasharray: 5 5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes r2-sequence-flow {
+    to {
+      stroke-dashoffset: -44;
+    }
+  }
+
+  .r2-sequence-line-primary {
+    animation: r2-sequence-flow 18s linear infinite;
+  }
+}
+
+.r2-lightbox {
+  width: min(1040px, calc(100vw - 2rem));
+}
+
+.r2-lightbox-canvas {
+  max-height: calc(100dvh - 6rem);
+  overflow: auto;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-elevated) 45%, transparent);
 }
 
 .r2-caption {

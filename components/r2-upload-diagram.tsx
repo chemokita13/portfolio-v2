@@ -1,5 +1,7 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
-import type { Locale } from "@/lib/i18n/config";
 
 type Diagram = Extract<
   Dictionary["experience"]["items"][number],
@@ -7,158 +9,298 @@ type Diagram = Extract<
 >["diagram"];
 
 type Props = {
-  locale: Locale;
   diagram: NonNullable<Diagram>;
   ariaLabel: string;
 };
 
-export function R2UploadDiagram({ diagram, ariaLabel }: Props) {
+type SequenceSvgProps = {
+  diagram: NonNullable<Diagram>;
+  ariaLabel: string;
+  idPrefix: string;
+};
+
+function SequenceSvg({ diagram, ariaLabel, idPrefix }: SequenceSvgProps) {
+  const primaryArrow = `${idPrefix}-arrow-primary`;
+  const fallbackArrow = `${idPrefix}-arrow-fallback`;
+
   return (
-    <figure className="r2-figure">
-      <div className="r2-figure-head">
-        <p className="meta r2-figure-label">{diagram.title}</p>
-      </div>
-      <div className="r2-diagram-wrap">
-        <svg
-          className="r2-diagram"
-          viewBox="0 0 360 430"
-          role="img"
-          aria-label={ariaLabel}
-          xmlns="http://www.w3.org/2000/svg"
+    <svg
+      className="r2-diagram"
+      viewBox="0 0 1000 760"
+      role="img"
+      aria-label={ariaLabel}
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <marker
+          id={primaryArrow}
+          viewBox="0 0 10 10"
+          refX="8.5"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
         >
-          <defs>
-            <marker
-              id="r2-arrow"
-              viewBox="0 0 10 10"
-              refX="8.5"
-              refY="5"
-              markerWidth="7"
-              markerHeight="7"
-              orient="auto-start-reverse"
-            >
-              <path d="M 1 1.5 L 9 5 L 1 8.5 z" className="r2-arrow-fill" />
-            </marker>
-            <marker
-              id="r2-arrow-muted"
-              viewBox="0 0 10 10"
-              refX="8.5"
-              refY="5"
-              markerWidth="7"
-              markerHeight="7"
-              orient="auto-start-reverse"
-            >
-              <path d="M 1 1.5 L 9 5 L 1 8.5 z" className="r2-arrow-fill-muted" />
-            </marker>
-          </defs>
+          <path d="M 1 1.5 L 9 5 L 1 8.5 z" className="r2-arrow-fill-primary" />
+        </marker>
+        <marker
+          id={fallbackArrow}
+          viewBox="0 0 10 10"
+          refX="8.5"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path d="M 1 1.5 L 9 5 L 1 8.5 z" className="r2-arrow-fill-muted" />
+        </marker>
+      </defs>
 
-          <g>
-            <rect x="18" y="28" width="94" height="64" rx="2" className="r2-node" />
-            <text x="65" y="56" textAnchor="middle" className="r2-node-label">
-              {diagram.browser}
-            </text>
-            <text x="65" y="74" textAnchor="middle" className="r2-node-sub">
-              {diagram.browserSub}
-            </text>
-          </g>
+      <rect x="26" y="118" width="208" height="430" className="r2-lane" />
+      <rect x="271" y="118" width="208" height="430" className="r2-lane" />
+      <rect x="521" y="118" width="208" height="430" className="r2-lane" />
+      <rect x="766" y="118" width="208" height="430" className="r2-lane" />
 
-          <g>
-            <rect x="133" y="28" width="94" height="64" rx="2" className="r2-node" />
-            <text x="180" y="56" textAnchor="middle" className="r2-node-label">
-              {diagram.api}
-            </text>
-            <text x="180" y="74" textAnchor="middle" className="r2-node-sub">
-              {diagram.apiSub}
-            </text>
-          </g>
+      <g>
+        <rect x="40" y="36" width="180" height="66" rx="2" className="r2-node" />
+        <text x="130" y="65" textAnchor="middle" className="r2-node-label">
+          {diagram.next}
+        </text>
+        <text x="130" y="84" textAnchor="middle" className="r2-node-sub">
+          {diagram.nextSub}
+        </text>
+      </g>
+      <g>
+        <rect x="285" y="36" width="180" height="66" rx="2" className="r2-node" />
+        <text x="375" y="65" textAnchor="middle" className="r2-node-label">
+          {diagram.api}
+        </text>
+        <text x="375" y="84" textAnchor="middle" className="r2-node-sub">
+          {diagram.apiSub}
+        </text>
+      </g>
+      <g>
+        <rect
+          x="535"
+          y="36"
+          width="180"
+          height="66"
+          rx="2"
+          className="r2-node r2-node-accent"
+        />
+        <text x="625" y="65" textAnchor="middle" className="r2-node-label">
+          {diagram.storage}
+        </text>
+        <text x="625" y="84" textAnchor="middle" className="r2-node-sub">
+          {diagram.storageSub}
+        </text>
+      </g>
+      <g>
+        <rect x="780" y="36" width="180" height="66" rx="2" className="r2-node" />
+        <text x="870" y="65" textAnchor="middle" className="r2-node-label">
+          {diagram.database}
+        </text>
+        <text x="870" y="84" textAnchor="middle" className="r2-node-sub">
+          {diagram.databaseSub}
+        </text>
+      </g>
 
-          <g>
-            <rect x="248" y="28" width="94" height="64" rx="2" className="r2-node r2-node-accent" />
-            <text x="295" y="56" textAnchor="middle" className="r2-node-label">
-              {diagram.storage}
-            </text>
-            <text x="295" y="74" textAnchor="middle" className="r2-node-sub">
-              {diagram.storageSub}
-            </text>
-          </g>
+      <text x="34" y="151" className="r2-section-label">
+        {diagram.direct}
+      </text>
+      <line x1="34" y1="160" x2="966" y2="160" className="r2-divider" />
 
-          <text x="18" y="136" className="r2-section-label">
-            {diagram.direct}
-          </text>
-          <line x1="18" y1="144" x2="342" y2="144" className="r2-divider" />
+      <line x1="130" y1="174" x2="130" y2="538" className="r2-lifeline" />
+      <line x1="375" y1="174" x2="375" y2="538" className="r2-lifeline" />
+      <line x1="625" y1="174" x2="625" y2="538" className="r2-lifeline" />
+      <line x1="870" y1="174" x2="870" y2="538" className="r2-lifeline" />
 
-          <line x1="70" y1="164" x2="175" y2="164" className="r2-line" markerEnd="url(#r2-arrow)" />
-          <text x="122" y="156" textAnchor="middle" className="r2-step">
-            {diagram.step1}
-          </text>
+      <line
+        x1="140"
+        y1="220"
+        x2="365"
+        y2="220"
+        className="r2-sequence-line r2-sequence-line-primary"
+        markerEnd={`url(#${primaryArrow})`}
+      />
+      <text x="252" y="207" textAnchor="middle" className="r2-step">
+        {diagram.request}
+      </text>
 
-          <line x1="175" y1="198" x2="70" y2="198" className="r2-line" markerEnd="url(#r2-arrow)" />
-          <text x="122" y="218" textAnchor="middle" className="r2-step">
-            {diagram.step2}
-          </text>
+      <line
+        x1="365"
+        y1="270"
+        x2="140"
+        y2="270"
+        className="r2-sequence-line r2-sequence-line-primary"
+        markerEnd={`url(#${primaryArrow})`}
+      />
+      <text x="252" y="292" textAnchor="middle" className="r2-step">
+        {diagram.signed}
+      </text>
 
-          <path
-            d="M 65 228 L 65 258 L 295 258 L 295 104"
-            className="r2-line r2-line-accent"
-            markerEnd="url(#r2-arrow)"
-            fill="none"
+      <line
+        x1="140"
+        y1="348"
+        x2="615"
+        y2="348"
+        className="r2-sequence-line r2-sequence-line-primary"
+        markerEnd={`url(#${primaryArrow})`}
+      />
+      <text
+        x="377"
+        y="335"
+        textAnchor="middle"
+        className="r2-step r2-step-accent"
+      >
+        {diagram.put}
+      </text>
+
+      <line
+        x1="140"
+        y1="416"
+        x2="365"
+        y2="416"
+        className="r2-sequence-line r2-sequence-line-primary"
+        markerEnd={`url(#${primaryArrow})`}
+      />
+      <text
+        x="252"
+        y="403"
+        textAnchor="middle"
+        className="r2-step r2-step-route"
+      >
+        {diagram.confirm}
+      </text>
+
+      <line
+        x1="390"
+        y1="480"
+        x2="855"
+        y2="480"
+        className="r2-sequence-line r2-sequence-line-primary"
+        markerEnd={`url(#${primaryArrow})`}
+      />
+      <text x="622" y="467" textAnchor="middle" className="r2-step">
+        {diagram.persist}
+      </text>
+
+      <line
+        x1="855"
+        y1="520"
+        x2="390"
+        y2="520"
+        className="r2-sequence-line"
+        markerEnd={`url(#${primaryArrow})`}
+      />
+      <text x="622" y="542" textAnchor="middle" className="r2-step r2-step-muted">
+        {diagram.stored}
+      </text>
+
+      <rect
+        x="26"
+        y="576"
+        width="948"
+        height="158"
+        rx="2"
+        className="r2-fallback-box"
+      />
+      <text x="44" y="604" className="r2-section-label r2-step-muted">
+        {diagram.fallback}
+      </text>
+      <line x1="44" y1="614" x2="956" y2="614" className="r2-divider" />
+
+      <line
+        x1="140"
+        y1="657"
+        x2="365"
+        y2="657"
+        className="r2-sequence-line r2-sequence-line-fallback"
+        markerEnd={`url(#${fallbackArrow})`}
+      />
+      <text
+        x="252"
+        y="644"
+        textAnchor="middle"
+        className="r2-step r2-step-route r2-step-muted"
+      >
+        {diagram.proxy}
+      </text>
+
+      <line
+        x1="390"
+        y1="700"
+        x2="615"
+        y2="700"
+        className="r2-sequence-line r2-sequence-line-fallback"
+        markerEnd={`url(#${fallbackArrow})`}
+      />
+      <text x="502" y="724" textAnchor="middle" className="r2-step r2-step-muted">
+        {diagram.putObject}
+      </text>
+    </svg>
+  );
+}
+
+export function R2UploadDiagram({ diagram, ariaLabel }: Props) {
+  const [expanded, setExpanded] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const idPrefix = useId().replace(/:/g, "");
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (expanded && dialog && !dialog.open) dialog.showModal();
+  }, [expanded]);
+
+  return (
+    <>
+      <figure className="r2-figure">
+        <div className="r2-figure-head">
+          <p className="meta r2-figure-label">{diagram.title}</p>
+          <button
+            type="button"
+            className="r2-expand"
+            onClick={() => setExpanded(true)}
+          >
+            {diagram.openLabel}
+          </button>
+        </div>
+        <div className="r2-diagram-wrap">
+          <SequenceSvg
+            diagram={diagram}
+            ariaLabel={ariaLabel}
+            idPrefix={`${idPrefix}-preview`}
           />
-          <text x="180" y="250" textAnchor="middle" className="r2-step r2-step-accent">
-            {diagram.step3}
-          </text>
-
-          <g>
-            <rect x="257" y="266" width="76" height="28" rx="2" className="r2-badge" />
-            <text x="295" y="284" textAnchor="middle" className="r2-badge-text">
-              {diagram.step4}
-            </text>
-          </g>
-
-          <text x="18" y="332" className="r2-section-label r2-muted">
-            {diagram.fallback}
-          </text>
-          <line x1="18" y1="340" x2="342" y2="340" className="r2-divider" />
-
-          <line
-            x1="70"
-            y1="370"
-            x2="175"
-            y2="370"
-            className="r2-line r2-line-muted"
-            markerEnd="url(#r2-arrow-muted)"
-          />
-          <text x="122" y="362" textAnchor="middle" className="r2-step r2-muted">
-            {diagram.step5}
-          </text>
-
-          <line
-            x1="210"
-            y1="370"
-            x2="285"
-            y2="370"
-            className="r2-line r2-line-muted"
-            markerEnd="url(#r2-arrow-muted)"
-          />
-          <text x="247" y="362" textAnchor="middle" className="r2-step r2-muted">
-            {diagram.step6}
-          </text>
-
-          <circle cx="65" cy="370" r="3" className="r2-dot" />
-          <circle cx="180" cy="370" r="3" className="r2-dot" />
-          <circle cx="295" cy="370" r="3" className="r2-dot r2-dot-accent" />
-          <text x="65" y="394" textAnchor="middle" className="r2-node-sub">
-            {diagram.browser}
-          </text>
-          <text x="180" y="394" textAnchor="middle" className="r2-node-sub">
-            {diagram.api}
-          </text>
-          <text x="295" y="394" textAnchor="middle" className="r2-node-sub">
-            {diagram.storage}
-          </text>
-        </svg>
-      </div>
-      {diagram.caption ? (
+        </div>
         <figcaption className="r2-caption">{diagram.caption}</figcaption>
-      ) : null}
-    </figure>
+      </figure>
+
+      <dialog
+        ref={dialogRef}
+        className="media-lightbox r2-lightbox"
+        aria-label={diagram.title}
+        onCancel={() => setExpanded(false)}
+        onClose={() => setExpanded(false)}
+      >
+        <div className="media-lightbox-head">
+          <p className="meta">{diagram.title}</p>
+          <button
+            type="button"
+            className="media-lightbox-close"
+            aria-label={diagram.closeLabel}
+            onClick={() => dialogRef.current?.close()}
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div className="r2-lightbox-canvas">
+          <SequenceSvg
+            diagram={diagram}
+            ariaLabel={`${ariaLabel}. ${diagram.caption}`}
+            idPrefix={`${idPrefix}-lightbox`}
+          />
+        </div>
+      </dialog>
+    </>
   );
 }

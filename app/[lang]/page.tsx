@@ -13,6 +13,25 @@ import { ExperienceMedia } from "@/components/experience-media";
 import { TechMarquee } from "@/components/tech-marquee";
 import { EmailIcon, GithubIcon, LinkedInIcon } from "@/components/social-icons";
 
+function renderHighlights(text: string, phrases: readonly string[]) {
+  if (!phrases.length) return text;
+
+  const alternatives = [...phrases]
+    .sort((left, right) => right.length - left.length)
+    .map((phrase) => phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const highlighted = new Set(phrases.map((phrase) => phrase.toLowerCase()));
+
+  return text
+    .split(new RegExp(`(${alternatives.join("|")})`, "gi"))
+    .map((part, index) =>
+      highlighted.has(part.toLowerCase()) ? (
+        <strong key={`${index}-${part}`}>{part}</strong>
+      ) : (
+        part
+      ),
+    );
+}
+
 export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
@@ -35,8 +54,15 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
           <p className="hero-status" role="status">
             <span className="hero-status-dot" aria-hidden="true" />
             <span className="hero-status-text">
-              <span className="hero-status-full">{dict.hero.status}</span>
-              <span className="hero-status-compact">{dict.hero.statusCompact}</span>
+              <span className="hero-status-full">
+                {renderHighlights(dict.hero.status, dict.hero.statusHighlights)}
+              </span>
+              <span className="hero-status-compact">
+                {renderHighlights(
+                  dict.hero.statusCompact,
+                  dict.hero.statusHighlights,
+                )}
+              </span>
               <span className="hero-status-separator" aria-hidden="true">
                 {dict.hero.statusSeparator}
               </span>
@@ -118,9 +144,12 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
             {dict.about.title}
           </h2>
           <div className="about-text">
-            {dict.about.body.map((paragraph) => (
+            {dict.about.body.map((paragraph, index) => (
               <p key={paragraph} className="body-text">
-                {paragraph}
+                {renderHighlights(
+                  paragraph,
+                  dict.about.bodyHighlights[index] ?? [],
+                )}
               </p>
             ))}
           </div>
@@ -157,13 +186,20 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
                       <span className="case-company-name">{item.company}</span>
                     </p>
                     <h3 className="case-role">{item.role}</h3>
-                    <p className="body-text case-summary">{item.summary}</p>
+                    <p className="body-text case-summary">
+                      {renderHighlights(item.summary, item.highlights.summary)}
+                    </p>
 
                     <ul className="case-points">
-                      {item.points.map((point) => (
+                      {item.points.map((point, pointIndex) => (
                         <li key={point} className="case-point">
                           <span className="case-point-marker" aria-hidden="true" />
-                          <span>{point}</span>
+                          <span>
+                            {renderHighlights(
+                              point,
+                              item.highlights.points[pointIndex] ?? [],
+                            )}
+                          </span>
                         </li>
                       ))}
                     </ul>
@@ -178,7 +214,6 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
 
                     {item.id === "academia" && item.diagram ? (
                       <R2UploadDiagram
-                        locale={lang}
                         diagram={item.diagram}
                         ariaLabel={dict.a11y.r2Diagram}
                       />

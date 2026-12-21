@@ -5,9 +5,10 @@ export const dictionaries = {
     locale: "en",
     label: "English",
     meta: {
-      title: "José María Pahino Leibu — Software engineering student",
+      title:
+        "José María Pahino Leibu | Software Engineering Intern Summer 2027 · Valladolid",
       description:
-        "Software engineering student based in Valladolid, Spain. Building reliable software and open to Summer 2027 internships.",
+        "José María Pahino Leibu (jmpahino), Computer Science student in Valladolid, Spain, seeking a Software Engineering Intern role for Summer 2027. Full-stack experience and open-source projects.",
     },
     a11y: {
       skipToContent: "Skip to content",
@@ -352,9 +353,10 @@ export const dictionaries = {
     locale: "es",
     label: "Español",
     meta: {
-      title: "José María Pahino Leibu — Estudiante de ingeniería informática",
+      title:
+        "José María Pahino Leibu | Prácticas de Ingeniería del Software · Summer 2027 · Valladolid",
       description:
-        "Estudiante de ingeniería informática en Valladolid, España. Construyo software fiable y busco prácticas en verano de 2027.",
+        "José María Pahino Leibu (jmpahino), estudiante de Ingeniería Informática en Valladolid, disponible para Software Engineering Intern Summer 2027. Experiencia full-stack y proyectos open source.",
     },
     a11y: {
       skipToContent: "Saltar al contenido",

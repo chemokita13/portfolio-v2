@@ -1,0 +1,30 @@
+# José María Pahino Leibu (jmpahino)
+
+Portfolio: https://jmpahino.dev
+Location: Valladolid, Spain
+Contact: hola@jmpahino.dev
+Availability: Software engineering internships for Summer 2027 (Europe, remote, or Valladolid).
+
+## English
+
+José María Pahino Leibu is a Computer Science student at the University of Valladolid (expected graduation 2028) and a software developer focused on full-stack web products.
+
+Experience includes software development at Diveinside SL (January 2023–October 2026), supporting a platform used by 100+ teachers in four countries and processing 1,900+ assessments, and freelance development of an e-learning platform used by 60+ students with a 6,000+ question bank.
+
+Open-source work includes `beReal-api` and `BeRealGate`, an API and client project in the BeReal ecosystem. Other portfolio projects include Tetris, a Revolut tracker, a React/Three.js Minecraft project, and a TensorFlow digit-recognition CNN.
+
+Awards and activities: local/regional bronze in the Cloudflight Coding Contest; national competitor in Ada Byron; winner and later mentor at the UVa Programming Gymkhana; participant in BEST Course Skopje 2025.
+
+Technical stack includes TypeScript, JavaScript, Python, Java, SQL, Next.js, React, NestJS, Node.js, React Native, PostgreSQL, MongoDB, Redis, Docker, AWS, Cloudflare R2, and GitHub Actions.
+
+## Español
+
+José María Pahino Leibu es estudiante de Ingeniería Informática en la Universidad de Valladolid (graduación prevista en 2028) y desarrollador de software enfocado en productos web full-stack.
+
+Experiencia en desarrollo de software en Diveinside SL (enero de 2023–octubre de 2026), con una plataforma utilizada por más de 100 docentes en cuatro países y más de 1.900 evaluaciones procesadas, y desarrollo freelance de una plataforma de aprendizaje utilizada por más de 60 alumnos y con un banco de más de 6.000 preguntas.
+
+Proyectos open source: `beReal-api` y `BeRealGate`, una API y un cliente del ecosistema BeReal. Otros proyectos del portfolio: Tetris, un tracker de Revolut, un proyecto de Minecraft con React/Three.js y una CNN de reconocimiento de dígitos con TensorFlow.
+
+Premios y actividades: bronce local/regional en Cloudflight Coding Contest; competidor nacional en Ada Byron; ganador y posteriormente mentor en la Gymkhana de Programación de la UVa; participante en BEST Course Skopje 2025.
+
+El stack técnico incluye TypeScript, JavaScript, Python, Java, SQL, Next.js, React, NestJS, Node.js, React Native, PostgreSQL, MongoDB, Redis, Docker, AWS, Cloudflare R2 y GitHub Actions.

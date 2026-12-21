@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { ThemeInitScript } from "@/components/theme-init-script";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { isLocale, locales } from "@/lib/i18n/config";
+import { site } from "@/lib/site";
 
 const body = Inter({
   variable: "--font-body",
@@ -36,18 +37,138 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const dict = getDictionary(lang);
+  const url = `${site.url}/${lang}`;
 
   return {
+    metadataBase: new URL("https://jmpahino.dev"),
     title: dict.meta.title,
     description: dict.meta.description,
+    keywords: [
+      site.name,
+      site.handle,
+      "Software Engineering Intern Summer 2027",
+      "Valladolid",
+    ],
     alternates: {
-      canonical: `/${lang}`,
+      canonical: url,
       languages: {
-        en: "/en",
-        es: "/es",
-        "x-default": "/en",
+        en: `${site.url}/en`,
+        es: `${site.url}/es`,
+        "x-default": `${site.url}/en`,
       },
     },
+    openGraph: {
+      type: "website",
+      url,
+      title: dict.meta.title,
+      description: dict.meta.description,
+      siteName: site.name,
+      locale: lang === "en" ? "en_US" : "es_ES",
+      alternateLocale: lang === "en" ? "es_ES" : "en_US",
+      images: [
+        {
+          url: `${url}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: `${site.name} — ${site.location}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: dict.meta.title,
+      description: dict.meta.description,
+      images: [`${url}/opengraph-image`],
+    },
+  };
+}
+
+function getStructuredData(lang: (typeof locales)[number]) {
+  const dict = getDictionary(lang);
+  const url = `${site.url}/${lang}`;
+  const personId = `${site.url}/#person`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": personId,
+        name: site.name,
+        alternateName: site.handle,
+        url: site.url,
+        email: site.email,
+        sameAs: [site.github, site.linkedin],
+        alumniOf: {
+          "@type": "CollegeOrUniversity",
+          name: "University of Valladolid",
+        },
+        knowsAbout: [
+          "TypeScript",
+          "JavaScript",
+          "Python",
+          "Java",
+          "SQL",
+          "Next.js",
+          "React",
+          "NestJS",
+          "Node.js",
+          "React Native",
+          "PostgreSQL",
+          "MongoDB",
+          "Redis",
+          "Docker",
+          "AWS",
+          "Cloudflare R2",
+          "GitHub Actions",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${site.url}/#website`,
+        url: site.url,
+        name: `${site.name} | ${site.handle}`,
+        publisher: { "@id": personId },
+        inLanguage: ["en", "es"],
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": `${url}#profilepage`,
+        url,
+        name: dict.meta.title,
+        description: dict.meta.description,
+        inLanguage: lang,
+        isPartOf: { "@id": `${site.url}/#website` },
+        mainEntity: { "@id": personId },
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": `${site.url}/#bereal-api`,
+        name: "beReal-api",
+        codeRepository: "https://github.com/chemokita13/beReal-api",
+        author: { "@id": personId },
+        description: "Open-source API project in the BeReal ecosystem.",
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": `${site.url}/#bereal-gate`,
+        name: "BeRealGate",
+        codeRepository: "https://github.com/chemokita13/BeRealGate",
+        author: { "@id": personId },
+        description: "Open-source Next.js client for the BeReal API.",
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": `${site.url}/#professional-service`,
+        name: `${site.name} — Software development`,
+        url: site.url,
+        provider: { "@id": personId },
+        areaServed: {
+          "@type": "City",
+          name: "Valladolid",
+        },
+      },
+    ],
   };
 }
 
@@ -59,6 +180,7 @@ export default async function LocaleLayout({
   if (!isLocale(lang)) notFound();
 
   const dict = getDictionary(lang);
+  const structuredData = getStructuredData(lang);
 
   return (
     <html
@@ -67,6 +189,12 @@ export default async function LocaleLayout({
       className={`${body.variable} ${display.variable} ${mono.variable}`}
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
         <ThemeInitScript />
         <a className="skip-link" href="#content">
           {dict.a11y.skipToContent}

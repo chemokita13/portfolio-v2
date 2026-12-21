@@ -66,10 +66,10 @@ Objetivos:
 - **Criterio de cierre:** flujo probado en local con test keys y manejo limpio de errores.
 
 ## Hito 5 — SEO técnico + GEO/AEO para IAs
-- [ ] `metadata` / `generateMetadata` por idioma (`canonical`, `alternates.languages` con `x-default`, Open Graph, Twitter).
-- [ ] `opengraph-image.tsx`, `sitemap.ts`, `robots.ts` (permitiendo buscadores y bots de búsqueda IA vigentes) y `/llms.txt` en Markdown limpio.
-- [ ] JSON-LD (`@graph`) en SSR (`Person`, `ProfilePage`, `WebSite`, proyectos clave, `ProfessionalService` discreto en Valladolid, `sameAs`).
-- **Criterio de cierre:** contenido clave presente en SSR, sin datos sensibles en metadatos ni `/llms.txt`.
+- [x] `metadata` / `generateMetadata` por idioma (`canonical`, `alternates.languages` con `x-default`, Open Graph, Twitter).
+- [x] `opengraph-image.tsx`, `sitemap.ts`, `robots.ts` (permitiendo buscadores y bots de búsqueda IA vigentes) y `/llms.txt` en Markdown limpio.
+- [x] JSON-LD (`@graph`) en SSR (`Person`, `ProfilePage`, `WebSite`, proyectos clave, `ProfessionalService` discreto en Valladolid, `sameAs`).
+- [x] **Criterio de cierre:** contenido clave presente en SSR, sin datos sensibles en metadatos ni `/llms.txt`.
 
 ## Hito 6 — Auditoría de rendimiento, accesibilidad y QA
 - [ ] Revisar LCP, CLS, INP, contraste, navegación con teclado, `aria-label`, `alt` y ausencia de teléfono/correo personal/secretos.
@@ -87,10 +87,11 @@ Objetivos:
 ---
 
 ## Notas / Estado
-- Último hito completado: *Hito 4*
+- Último hito completado: *Hito 5*
 - Hito 3 verificado: `pnpm lint`, `pnpm exec tsc --noEmit` (tras `pnpm exec next typegen`) y `pnpm build` limpios. `/en` y `/es` comprobados con Playwright/Chromium en `1440×900`, `390×844` y `360×760` para el diagrama, en Día y Noche: cero errores de consola, respuestas 4xx/5xx u overflow horizontal; los textos del SVG caben en su `viewBox` y los cuatro placeholders mantienen proporción 16:9.
 - Open Source presenta `beReal-api` + `BeRealGate` como una historia archivada, con enlaces solo a GitHub y sin las demos retiradas. Las URLs de proyectos están centralizadas; el repositorio de Revolut sigue llamándose `revoluttraquer`. Durante esta comprobación, `tetris.jmpahino.dev` no resolvió desde el entorno, por lo que se muestra un aviso de demo pendiente sin enlace roto.
 - Las revelaciones de scroll son CSS progresivas y las interacciones hover están limitadas a dispositivos con puntero fino; `prefers-reduced-motion` desactiva animaciones, transiciones y elevación.
 - Hito 4 verificado: `pnpm lint`, `pnpm exec tsc --noEmit` y `pnpm build` limpios. `/en` y `/es` comprobados con Playwright/Chromium en `1440×900` y `390×844`, en Día y Noche: formulario visible, errores de validación localizados, enlaces de correo/CV presentes y cero overflow horizontal. El endpoint devolvió errores Zod `400` y rate limit `429` tras cinco solicitudes; el token de Turnstile de prueba pasó la verificación server-side y la interfaz presentó el error esperado al faltar la configuración de Resend. `/cv.pdf` respondió `200`.
 - El envío real por Resend no se ejecutó: este entorno no tiene `RESEND_API_KEY` ni remitente verificado configurados. Antes de probar entrega real, completar `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (dominio verificado), `CONTACT_TO_EMAIL` y las claves de producción Turnstile; el rate limit actual es en memoria por proceso.
-- Siguiente hito: *Hito 5 (sin iniciar; sesión detenida tras cerrar el Hito 4).*
+- Hito 5 verificado: `pnpm lint`, `pnpm exec tsc --noEmit` y `pnpm build` limpios. `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/en`, `/es` y las imágenes OG respondieron `200`; sitemap/XML, tags SSR (`canonical`, `hreflang`, OG, Twitter), JSON-LD y PNG OG de `1200×630` comprobados. `/en` y `/es` comprobados con Playwright en `1440×900` y `390×844`, sin overflow horizontal; no se encontró el correo privado en el HTML ni en `/llms.txt`.
+- Siguiente hito: *Hito 6 (sin iniciar; sesión detenida tras cerrar el Hito 5).*

@@ -8,6 +8,7 @@ import { R2UploadDiagram } from "@/components/r2-upload-diagram";
 import { BeRealArchitectureDiagram } from "@/components/bereal-architecture-diagram";
 import { ProjectPreview } from "@/components/project-preview";
 import { LanguageHint } from "@/components/language-hint";
+import { ContactForm } from "@/components/contact-form";
 
 export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -382,21 +383,35 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
 
       <hr className="rule" />
 
-      <section className="section placeholder-section contact-section" id="contact" aria-labelledby="contact-title">
+      <section className="section contact-section" id="contact" aria-labelledby="contact-title">
         <div className="section-head">
           <p className="meta section-index">{dict.sectionIndex.contact}</p>
           <p className="meta section-label">{dict.nav.contact}</p>
         </div>
-        <div className="section-body contact-body">
-          <div>
+        <div className="section-body contact-layout">
+          <div className="contact-intro">
             <h2 className="section-title section-title-compact" id="contact-title">
-              {dict.placeholders.contactTitle}
+              {dict.contact.title}
             </h2>
-            <p className="body-text muted">{dict.placeholders.contactNote}</p>
+            <p className="body-text muted">{dict.contact.description}</p>
+            <div className="contact-alternatives">
+              <div className="contact-alternative">
+                <p className="meta contact-alternative-label">
+                  {dict.contact.emailAlternative}
+                </p>
+                <a className="contact-email" href={`mailto:${site.email}`}>
+                  {site.email}
+                </a>
+              </div>
+              <a className="project-link contact-cv-link" href="/cv.pdf" download>
+                {dict.contact.cvLink}
+                <span className="btn-arrow" aria-hidden="true">
+                  {dict.hero.downloadIcon}
+                </span>
+              </a>
+            </div>
           </div>
-          <a className="contact-email" href={`mailto:${site.email}`}>
-            {dict.placeholders.contactCta}
-          </a>
+          <ContactForm locale={lang} copy={dict.contact} />
         </div>
       </section>
     </main>

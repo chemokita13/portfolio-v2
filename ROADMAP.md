@@ -59,10 +59,10 @@ Objetivos:
 - **Criterio de cierre:** animaciones finas en escritorio y cero *jank* ni *hover pegado* en móvil.
 
 ## Hito 4 — Formulario de contacto (`Resend` + `Turnstile`) y CV
-- [ ] Descarga secundaria de CV desde `public/cv.pdf`.
-- [ ] Formulario accesible (`Nombre`, `Email`, `Mensaje`, motivo opcional, honeypot, `zod`, rate limit básico).
-- [ ] Cloudflare Turnstile en cliente (con reset tras envío/error) y verificación obligatoria en servidor.
-- [ ] Resend: notificación a `hola@jmpahino.dev` (`replyTo`, HTML escapado) + confirmación breve al remitente en `es` o `en` sin reflejar texto ni enlaces arbitrarios.
+- [x] Descarga secundaria de CV desde `public/cv.pdf`.
+- [x] Formulario accesible (`Nombre`, `Email`, `Mensaje`, motivo opcional, honeypot, `zod`, rate limit básico).
+- [x] Cloudflare Turnstile en cliente (con reset tras envío/error) y verificación obligatoria en servidor.
+- [x] Resend: notificación a `hola@jmpahino.dev` (`replyTo`, HTML escapado) + confirmación breve al remitente en `es` o `en` sin reflejar texto ni enlaces arbitrarios.
 - **Criterio de cierre:** flujo probado en local con test keys y manejo limpio de errores.
 
 ## Hito 5 — SEO técnico + GEO/AEO para IAs
@@ -87,8 +87,10 @@ Objetivos:
 ---
 
 ## Notas / Estado
-- Último hito completado: *Hito 3*
+- Último hito completado: *Hito 4*
 - Hito 3 verificado: `pnpm lint`, `pnpm exec tsc --noEmit` (tras `pnpm exec next typegen`) y `pnpm build` limpios. `/en` y `/es` comprobados con Playwright/Chromium en `1440×900`, `390×844` y `360×760` para el diagrama, en Día y Noche: cero errores de consola, respuestas 4xx/5xx u overflow horizontal; los textos del SVG caben en su `viewBox` y los cuatro placeholders mantienen proporción 16:9.
 - Open Source presenta `beReal-api` + `BeRealGate` como una historia archivada, con enlaces solo a GitHub y sin las demos retiradas. Las URLs de proyectos están centralizadas; el repositorio de Revolut sigue llamándose `revoluttraquer`. Durante esta comprobación, `tetris.jmpahino.dev` no resolvió desde el entorno, por lo que se muestra un aviso de demo pendiente sin enlace roto.
 - Las revelaciones de scroll son CSS progresivas y las interacciones hover están limitadas a dispositivos con puntero fino; `prefers-reduced-motion` desactiva animaciones, transiciones y elevación.
-- Siguiente hito: *Hito 4 (sin iniciar; sesión detenida tras cerrar el Hito 3).*
+- Hito 4 verificado: `pnpm lint`, `pnpm exec tsc --noEmit` y `pnpm build` limpios. `/en` y `/es` comprobados con Playwright/Chromium en `1440×900` y `390×844`, en Día y Noche: formulario visible, errores de validación localizados, enlaces de correo/CV presentes y cero overflow horizontal. El endpoint devolvió errores Zod `400` y rate limit `429` tras cinco solicitudes; el token de Turnstile de prueba pasó la verificación server-side y la interfaz presentó el error esperado al faltar la configuración de Resend. `/cv.pdf` respondió `200`.
+- El envío real por Resend no se ejecutó: este entorno no tiene `RESEND_API_KEY` ni remitente verificado configurados. Antes de probar entrega real, completar `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (dominio verificado), `CONTACT_TO_EMAIL` y las claves de producción Turnstile; el rate limit actual es en memoria por proceso.
+- Siguiente hito: *Hito 5 (sin iniciar; sesión detenida tras cerrar el Hito 4).*

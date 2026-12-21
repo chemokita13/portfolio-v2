@@ -2217,11 +2217,8 @@ html.has-scroll-reveal .case {
 .skill-mark {
   width: 1.25rem;
   height: 1.25rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.45;
+  flex: 0 0 auto;
+  fill: currentColor;
   transition: color 180ms ease, filter 180ms ease;
 }
 
@@ -2356,8 +2353,8 @@ html.has-scroll-reveal .case {
 
   .skill-marquee-item:hover .skill-mark,
   .skill-marquee-item:focus-within .skill-mark {
-    color: var(--accent);
-    filter: drop-shadow(0 0 0.3rem color-mix(in srgb, var(--accent) 38%, transparent));
+    color: var(--skill-brand-color, var(--accent));
+    filter: drop-shadow(0 0 0.3rem color-mix(in srgb, currentColor 38%, transparent));
   }
 
   .command-trigger,

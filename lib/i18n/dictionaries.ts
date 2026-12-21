@@ -123,6 +123,7 @@ export const dictionaries = {
       label: "Experience",
       title: "Private work, told as case studies.",
       note: "Private codebases and sensitive data stay private. These summaries focus on the problem, the system, and the outcome.",
+      metricsLabel: "Selected results",
       marginNotes: [
         { itemId: "diveinside", pointIndex: 3, text: "zero data leaks" },
         { itemId: "diveinside", pointIndex: 4, text: "Friday deploys? Never." },
@@ -134,8 +135,14 @@ export const dictionaries = {
           role: "Software developer",
           company: "Diveinside SL",
           period: "Jan 2023 – Oct 2026",
-          location: "Valladolid",
-          kind: "Part-time",
+          location: "Madrid, Spain",
+          kind: "Part-time · Remote",
+          kpis: [
+            { value: "100+", label: "teachers" },
+            { value: "4", label: "countries" },
+            { value: "1,900+", label: "evals" },
+          ],
+          wink: "↳ zero leaks",
           summary:
             "A B2B mental health analytics platform used by schools to run and understand wellbeing assessments.",
           points: [
@@ -187,6 +194,12 @@ export const dictionaries = {
           period: "Mar 2024 – Present",
           location: "Valladolid",
           kind: "Freelance",
+          kpis: [
+            { value: "60+", label: "students" },
+            { value: "6,000+", label: "questions" },
+            { value: "#1", label: "local SEO" },
+          ],
+          wink: "↳ mode: shipping",
           summary:
             "A full-stack e-learning platform for police exam preparation, built for daily use by students and instructors.",
           points: [
@@ -565,6 +578,7 @@ export const dictionaries = {
       label: "Experiencia",
       title: "Trabajo privado, contado como casos de estudio.",
       note: "El código privado y los datos sensibles se quedan en privado. Estos resúmenes se centran en el problema, el sistema y el resultado.",
+      metricsLabel: "Resultados destacados",
       marginNotes: [
         { itemId: "diveinside", pointIndex: 3, text: "cero datos filtrados" },
         { itemId: "diveinside", pointIndex: 4, text: "¿desplegar en viernes? nunca" },
@@ -576,8 +590,14 @@ export const dictionaries = {
           role: "Desarrollador de software",
           company: "Diveinside SL",
           period: "ene. 2023 – oct. 2026",
-          location: "Valladolid",
-          kind: "Jornada parcial",
+          location: "Madrid, España",
+          kind: "Jornada parcial · Remoto",
+          kpis: [
+            { value: "100+", label: "docentes" },
+            { value: "4", label: "países" },
+            { value: "1.900+", label: "evaluaciones" },
+          ],
+          wink: "↳ cero filtraciones",
           summary:
             "Una plataforma B2B de analítica de salud mental usada por centros educativos para realizar y entender evaluaciones de bienestar.",
           points: [
@@ -629,6 +649,12 @@ export const dictionaries = {
           period: "mar. 2024 – presente",
           location: "Valladolid",
           kind: "Freelance",
+          kpis: [
+            { value: "60+", label: "alumnos" },
+            { value: "6.000+", label: "preguntas" },
+            { value: "#1", label: "SEO local" },
+          ],
+          wink: "↳ modo: produciendo",
           summary:
             "Una plataforma e-learning full-stack para preparación de oposiciones a policía, pensada para el uso diario de alumnos y profesorado.",
           points: [

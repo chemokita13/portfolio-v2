@@ -182,6 +182,19 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
                     <p className="meta case-kind">
                       {item.kind} · {item.location}
                     </p>
+                    <div className="case-results">
+                      <ul
+                        className="case-kpis"
+                        aria-label={dict.experience.metricsLabel}
+                      >
+                        {item.kpis.map((kpi) => (
+                          <li key={`${kpi.value}-${kpi.label}`} className="case-kpi">
+                            <strong>{kpi.value}</strong> {kpi.label}
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="case-wink">{item.wink}</p>
+                    </div>
                   </div>
                   <div className="case-main">
                     <p className="case-company">
@@ -237,14 +250,14 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
                       />
                     ) : null}
                   </div>
-                  {item.id === "diveinside" ? (
-                    <ExperienceMedia
-                      items={item.media}
-                      openImageLabel={dict.a11y.openImage}
-                      closeImageLabel={dict.a11y.closeImage}
-                    />
-                  ) : null}
                 </div>
+                {item.id === "diveinside" ? (
+                  <ExperienceMedia
+                    items={item.media}
+                    openImageLabel={dict.a11y.openImage}
+                    closeImageLabel={dict.a11y.closeImage}
+                  />
+                ) : null}
                 {index < dict.experience.items.length - 1 ? (
                   <hr className="rule case-divider" />
                 ) : null}

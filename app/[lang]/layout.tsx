@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import Script from "next/script";
 import "../globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -197,6 +198,14 @@ export default async function LocaleLayout({
           }}
         />
         <ThemeInitScript />
+        {process.env.NODE_ENV === "production" &&
+        process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID ? (
+          <Script
+            src="https://cloud.umami.is/script.js"
+            strategy="afterInteractive"
+            data-website-id={process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
+          />
+        ) : null}
         <a className="skip-link" href="#content">
           {dict.a11y.skipToContent}
         </a>

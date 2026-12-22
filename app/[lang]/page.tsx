@@ -14,6 +14,7 @@ import { TechMarquee } from "@/components/tech-marquee";
 import { EmailIcon, GithubIcon, LinkedInIcon } from "@/components/social-icons";
 import { EditorialMargin } from "@/components/editorial-margin";
 import { RevealArticle, RevealSection } from "@/components/scroll-reveal";
+import { TrackedLink } from "@/components/tracked-link";
 
 function renderHighlights(text: string, phrases: readonly string[]) {
   if (!phrases.length) return text;
@@ -83,20 +84,39 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
             <a className="btn-primary" href={`/${lang}#contact`}>
               {dict.hero.ctaContact}
             </a>
-            <a className="btn-secondary" href={site.github} target="_blank" rel="noreferrer noopener">
+            <TrackedLink
+              className="btn-secondary"
+              href={site.github}
+              target="_blank"
+              rel="noreferrer noopener"
+              analyticsEvent="social_click"
+              analyticsData={{ network: "github" }}
+            >
               <GithubIcon className="social-icon" />
               {dict.hero.ctaGithub}
               <span className="btn-arrow" aria-hidden="true">{dict.hero.externalIcon}</span>
-            </a>
-            <a className="btn-secondary" href={site.linkedin} target="_blank" rel="noreferrer noopener">
+            </TrackedLink>
+            <TrackedLink
+              className="btn-secondary"
+              href={site.linkedin}
+              target="_blank"
+              rel="noreferrer noopener"
+              analyticsEvent="social_click"
+              analyticsData={{ network: "linkedin" }}
+            >
               <LinkedInIcon className="social-icon" />
               {dict.hero.ctaLinkedin}
               <span className="btn-arrow" aria-hidden="true">{dict.hero.externalIcon}</span>
-            </a>
-            <a className="btn-secondary" href="/cv.pdf" download>
+            </TrackedLink>
+            <TrackedLink
+              className="btn-secondary"
+              href="/cv.pdf"
+              download
+              analyticsEvent="cv_download"
+            >
               {dict.hero.ctaCv}
               <span className="btn-arrow" aria-hidden="true">{dict.hero.downloadIcon}</span>
-            </a>
+            </TrackedLink>
           </div>
         </div>
 

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { localeCookieName, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { site } from "@/lib/site";
+import { trackEvent } from "@/lib/analytics";
 import { useActiveSection } from "./site-interactions";
 
 type Props = {
@@ -73,7 +74,10 @@ export function CommandPalette({ locale, nav, copy }: Props) {
             return;
           }
           void navigator.clipboard.writeText(site.email).then(
-            () => setStatus(copy.copySuccess),
+            () => {
+              trackEvent("copy_email");
+              setStatus(copy.copySuccess);
+            },
             () => setStatus(copy.copyFailed),
           );
         },
@@ -86,6 +90,7 @@ export function CommandPalette({ locale, nav, copy }: Props) {
           link.href = "/cv.pdf";
           link.download = "cv.pdf";
           document.body.append(link);
+          trackEvent("cv_download");
           link.click();
           link.remove();
         },
@@ -93,12 +98,18 @@ export function CommandPalette({ locale, nav, copy }: Props) {
       {
         id: "github",
         label: copy.openGithub,
-        action: () => window.open(site.github, "_blank", "noopener,noreferrer"),
+        action: () => {
+          trackEvent("social_click", { network: "github" });
+          window.open(site.github, "_blank", "noopener,noreferrer");
+        },
       },
       {
         id: "linkedin",
         label: copy.openLinkedin,
-        action: () => window.open(site.linkedin, "_blank", "noopener,noreferrer"),
+        action: () => {
+          trackEvent("social_click", { network: "linkedin" });
+          window.open(site.linkedin, "_blank", "noopener,noreferrer");
+        },
       },
     ],
     [activeSection, copy, nav, nextLocale, router],
@@ -129,6 +140,7 @@ export function CommandPalette({ locale, nav, copy }: Props) {
 
   useEffect(() => {
     if (open) {
+      trackEvent("cmd_k_open");
       wasOpen.current = true;
       inputRef.current?.focus();
     } else if (wasOpen.current) {

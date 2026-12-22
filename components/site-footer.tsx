@@ -3,6 +3,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { site } from "@/lib/site";
 import { LanguageSwitcher } from "./language-switcher";
 import { EmailIcon, GithubIcon, LinkedInIcon } from "./social-icons";
+import { TrackedLink } from "./tracked-link";
 
 type Props = {
   locale: Locale;
@@ -22,14 +23,28 @@ export function SiteFooter({ locale, dict }: Props) {
             {site.email}
           </a>
           <div className="footer-links">
-            <a className="meta footer-link" href={site.github} target="_blank" rel="noreferrer noopener">
+            <TrackedLink
+              className="meta footer-link"
+              href={site.github}
+              target="_blank"
+              rel="noreferrer noopener"
+              analyticsEvent="social_click"
+              analyticsData={{ network: "github" }}
+            >
               <GithubIcon className="social-icon" />
               {dict.footer.github}
-            </a>
-            <a className="meta footer-link" href={site.linkedin} target="_blank" rel="noreferrer noopener">
+            </TrackedLink>
+            <TrackedLink
+              className="meta footer-link"
+              href={site.linkedin}
+              target="_blank"
+              rel="noreferrer noopener"
+              analyticsEvent="social_click"
+              analyticsData={{ network: "linkedin" }}
+            >
               <LinkedInIcon className="social-icon" />
               {dict.footer.linkedin}
-            </a>
+            </TrackedLink>
           </div>
         </div>
 

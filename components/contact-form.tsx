@@ -15,6 +15,7 @@ import {
 } from "@/lib/contact/schema";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
+import { trackEvent } from "@/lib/analytics";
 
 type Copy = Dictionary["contact"];
 type Status =
@@ -155,6 +156,10 @@ export function ContactForm({
       }
 
       if (response.ok) {
+        trackEvent("contact_submit", {
+          reason: parsed.data.reason,
+          lang: locale,
+        });
         formRef.current.reset();
         submissionIdRef.current = null;
         setStatus("sent");

@@ -2640,7 +2640,8 @@ html.has-scroll-reveal .case {
     position: fixed;
     z-index: 20;
     top: 16vh;
-    right: 1.25rem;
+    left: 1.25rem;
+    right: auto;
     bottom: 16vh;
     display: block;
     width: 1px;
@@ -2675,13 +2676,15 @@ html.has-scroll-reveal .case {
     line-height: 1;
     writing-mode: vertical-rl;
   }
+}
 
+@media (min-width: 1400px) {
   .experience-margin-note {
     position: absolute;
     top: 0;
     left: calc(100% + 1rem);
     display: block;
-    width: clamp(3.5rem, calc(50vw - 560px - 1.5rem), 8.5rem);
+    width: clamp(3.5rem, calc(50vw - 560px - 2.75rem), 8.5rem);
     color: var(--text-muted);
     font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
     font-size: 0.65rem;

@@ -25,7 +25,7 @@ export const projectUrls: {
     },
     minecraft: {
       repository: "https://github.com/chemokita13/minecraft-reactjs",
-      demo: "https://minecraft-reactjs.vercel.app",
+      demo: "https://minecraft.jmpahino.dev",
       demoAvailable: true,
     },
     digitCnn: {

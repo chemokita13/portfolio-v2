@@ -1,9 +1,17 @@
 # José María Pahino Leibu (jmpahino)
 
-Portfolio: https://jmpahino.dev
-Location: Valladolid, Spain
-Contact: hola@jmpahino.dev
-Availability: Software engineering internships for Summer 2027 (Europe, remote, or Valladolid).
+> Computer Science student at the University of Valladolid (expected graduation 2028) and full-stack software developer, seeking software engineering internships for Summer 2027 (Europe, remote, or Valladolid).
+
+- Location: Valladolid, Spain
+- Contact: [hola@jmpahino.dev](mailto:hola@jmpahino.dev)
+
+## Pages & Links
+
+- [Portfolio (English)](https://www.jmpahino.dev/en): Full portfolio, experience case studies, and projects.
+- [Portfolio (Español)](https://www.jmpahino.dev/es): Portfolio completo, casos de estudio de experiencia y proyectos.
+- [CV (PDF)](https://www.jmpahino.dev/cv.pdf): Downloadable resume.
+- [GitHub](https://github.com/chemokita13): Open-source repositories and personal projects.
+- [LinkedIn](https://www.linkedin.com/in/josemariapahino/): Professional profile and background.
 
 ## English
 

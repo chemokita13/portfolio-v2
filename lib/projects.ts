@@ -18,17 +18,20 @@ export const projectUrls: {
     tetris: {
       repository: "https://github.com/chemokita13/tetris",
       demo: "https://tetris.jmpahino.dev",
-      demoAvailable: false,
+      demoAvailable: true,
     },
     revolutTracker: {
       repository: "https://github.com/chemokita13/revoluttraquer",
     },
     minecraft: {
-      repository: null,
+      repository: "https://github.com/chemokita13/minecraft-reactjs",
       demo: "https://minecraft-reactjs.vercel.app",
+      demoAvailable: true,
     },
     digitCnn: {
-      repository: null,
+      repository: "https://github.com/chemokita13/detectNumbers_Tensorflow.js",
+      demo: "https://numbers.jmpahino.dev",
+      demoAvailable: true,
     },
   },
 };

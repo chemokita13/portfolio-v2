@@ -30,11 +30,13 @@ export default async function OpenGraphImage({
           height: "100%",
           display: "flex",
           flexDirection: "column",
+          alignItems: "center",
           justifyContent: "space-between",
-          padding: "72px",
+          padding: "72px 180px",
           backgroundColor: "#0E0F11",
           color: "#ECEAE4",
           border: "1px solid #262930",
+          textAlign: "center",
         }}
       >
         <div
@@ -47,16 +49,27 @@ export default async function OpenGraphImage({
         >
           VALLADOLID, SPAIN
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 20,
+          }}
+        >
           <div
             style={{
               display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
               fontSize: 66,
               fontWeight: 700,
               letterSpacing: "-0.04em",
+              lineHeight: 1.1,
             }}
           >
-            José María Pahino Leibu
+            <div style={{ display: "flex" }}>José María</div>
+            <div style={{ display: "flex" }}>Pahino Leibu</div>
           </div>
           <div style={{ display: "flex", fontSize: 32, color: "#B7B6B1" }}>
             {subtitle}

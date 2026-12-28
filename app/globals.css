@@ -909,6 +909,10 @@ html.has-scroll-reveal .case {
   color: var(--text-muted);
 }
 
+.case-media-dots {
+  display: none;
+}
+
 :root[data-theme="dark"] .case-media-image,
 :root.dark .case-media-image {
   --case-media-brightness: 0.9;
@@ -1990,6 +1994,7 @@ html.has-scroll-reveal .case {
     display: flex;
     gap: 0.75rem;
     overflow-x: auto;
+    margin-bottom: 0.35rem;
     padding-bottom: 0.25rem;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
@@ -2004,6 +2009,44 @@ html.has-scroll-reveal .case {
   .case-media-figure {
     flex: 0 0 86%;
     scroll-snap-align: start;
+  }
+
+  .case-media-dots {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+    margin: 0 0 2.15rem;
+  }
+
+  .case-media-dot {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .case-media-dot::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: var(--text-muted);
+    opacity: 0.45;
+    transition:
+      width 180ms ease,
+      opacity 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .case-media-dot.is-active::before {
+    width: 1.1rem;
+    background: var(--accent);
+    opacity: 1;
   }
 }
 

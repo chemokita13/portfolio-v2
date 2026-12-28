@@ -21,7 +21,39 @@ export function ExperienceMedia({
   closeImageLabel,
 }: Props) {
   const [activeMedia, setActiveMedia] = useState<MediaItem | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  const slideStep = () => {
+    const track = trackRef.current;
+    const first = track?.firstElementChild as HTMLElement | null;
+    if (!track || !first) return 0;
+    const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
+    return first.offsetWidth + gap;
+  };
+
+  const handleScroll = () => {
+    const track = trackRef.current;
+    const step = slideStep();
+    if (!track || step === 0) return;
+    const index = Math.round(track.scrollLeft / step);
+    setActiveIndex(Math.min(Math.max(index, 0), items.length - 1));
+  };
+
+  const goToSlide = (index: number) => {
+    const track = trackRef.current;
+    const step = slideStep();
+    if (!track || step === 0) return;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    track.scrollTo({
+      left: index * step,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+    setActiveIndex(index);
+  };
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -30,7 +62,7 @@ export function ExperienceMedia({
 
   return (
     <>
-      <div className="case-media">
+      <div ref={trackRef} className="case-media" onScroll={handleScroll}>
         {items.map((item) => (
           <figure key={item.src} className="case-media-figure">
             <button
@@ -54,6 +86,25 @@ export function ExperienceMedia({
           </figure>
         ))}
       </div>
+
+      {items.length > 1 ? (
+        <div className="case-media-dots">
+          {items.map((item, index) => (
+            <button
+              key={item.src}
+              type="button"
+              className={
+                index === activeIndex
+                  ? "case-media-dot is-active"
+                  : "case-media-dot"
+              }
+              aria-label={item.caption}
+              aria-current={index === activeIndex ? "true" : undefined}
+              onClick={() => goToSlide(index)}
+            />
+          ))}
+        </div>
+      ) : null}
 
       <dialog
         ref={dialogRef}

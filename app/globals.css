@@ -547,28 +547,10 @@ pre {
   padding-top: 0.1rem;
 }
 
-.hero-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem 1rem;
-}
-
-.hero-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  color: var(--text-muted);
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.78rem;
-  line-height: 1.5;
-  text-decoration: none;
-}
-
 .btn-primary,
 .btn-secondary {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.4rem;
   padding: 0.7rem 1rem;
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;

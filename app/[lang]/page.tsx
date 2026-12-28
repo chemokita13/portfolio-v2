@@ -103,11 +103,8 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
               {dict.hero.ctaCv}
               <span className="btn-arrow" aria-hidden="true">{dict.hero.downloadIcon}</span>
             </TrackedLink>
-          </div>
-
-          <div className="hero-links">
             <TrackedLink
-              className="hero-link"
+              className="btn-secondary"
               href={site.github}
               target="_blank"
               rel="noreferrer noopener"
@@ -119,7 +116,7 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
               <span className="btn-arrow" aria-hidden="true">{dict.hero.externalIcon}</span>
             </TrackedLink>
             <TrackedLink
-              className="hero-link"
+              className="btn-secondary"
               href={site.linkedin}
               target="_blank"
               rel="noreferrer noopener"

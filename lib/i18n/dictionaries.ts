@@ -97,7 +97,7 @@ export const dictionaries = {
       snapshotLabel: "At a glance",
       snapshot: [
         { value: "3+ yrs", label: "production experience" },
-        { value: "100+", label: "teachers in 4 countries, 1,900+ evals" },
+        { value: "100+", label: "users in production, 4 countries" },
         { value: "~100★", label: "open-source stars (84+18)" },
       ],
       ctaContact: "Contact",
@@ -569,7 +569,7 @@ export const dictionaries = {
       snapshotLabel: "De un vistazo",
       snapshot: [
         { value: "3+ años", label: "en producción" },
-        { value: "100+", label: "docentes en 4 países, 1.900+ evaluaciones" },
+        { value: "100+", label: "usuarios en producción, 4 países" },
         { value: "~100★", label: "estrellas open source (84+18)" },
       ],
       ctaContact: "Contactar",

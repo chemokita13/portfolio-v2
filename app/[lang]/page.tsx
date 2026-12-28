@@ -76,8 +76,6 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
 
           <h1 className="hero-title">{site.name}</h1>
 
-          <p className="hero-positioning">{dict.hero.positioning}</p>
-
           <p className="hero-lead">
             <span className="hero-role">{dict.hero.role} </span>
             {dict.hero.intro}
@@ -91,12 +89,6 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
               </li>
             ))}
           </ul>
-          <p className="meta hero-snapshot-stack">
-            <span className="hero-snapshot-stack-label">
-              {dict.hero.snapshotStackLabel}
-            </span>
-            <span>{dict.hero.snapshotStack}</span>
-          </p>
 
           <div className="hero-actions">
             <a className="btn-primary" href={`/${lang}#contact`}>
@@ -259,38 +251,45 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
                     </p>
 
                     <ul className="case-points">
-                      {item.points.map((point, pointIndex) => (
-                        <li key={point} className="case-point">
-                          <span className="case-point-marker" aria-hidden="true" />
-                          <span className="case-point-body">
-                            <span className="case-point-label">
-                              {item.pointLabels[pointIndex]}
+                      {item.points.map((point, pointIndex) => {
+                        const pointLabel = item.pointLabels[pointIndex];
+                        return (
+                          <li key={point} className="case-point">
+                            <span className="case-point-marker" aria-hidden="true" />
+                            <span
+                              className={`case-point-body${pointLabel ? " has-label" : ""}`}
+                            >
+                              {pointLabel ? (
+                                <span className="case-point-label">
+                                  {pointLabel}
+                                </span>
+                              ) : null}
+                              <span className="case-point-text">
+                                {renderHighlights(
+                                  point,
+                                  item.highlights.points[pointIndex] ?? [],
+                                )}
+                                {dict.experience.marginNotes
+                                  .filter(
+                                    (note) =>
+                                      note.itemId === item.id &&
+                                      note.pointIndex === pointIndex,
+                                  )
+                                  .map((note) => (
+                                    <span
+                                      key={note.itemId}
+                                      className="experience-margin-note"
+                                      aria-hidden="true"
+                                    >
+                                      {"// "}
+                                      {note.text}
+                                    </span>
+                                  ))}
+                              </span>
                             </span>
-                            <span className="case-point-text">
-                              {renderHighlights(
-                                point,
-                                item.highlights.points[pointIndex] ?? [],
-                              )}
-                              {dict.experience.marginNotes
-                                .filter(
-                                  (note) =>
-                                    note.itemId === item.id &&
-                                    note.pointIndex === pointIndex,
-                                )
-                                .map((note) => (
-                                  <span
-                                    key={note.itemId}
-                                    className="experience-margin-note"
-                                    aria-hidden="true"
-                                  >
-                                    {"// "}
-                                    {note.text}
-                                  </span>
-                                ))}
-                            </span>
-                          </span>
-                        </li>
-                      ))}
+                          </li>
+                        );
+                      })}
                     </ul>
 
                     <ul className="tag-list" aria-label={dict.a11y.stackList}>
@@ -302,35 +301,19 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
                     </ul>
 
                     {item.id === "academia" && item.diagram ? (
-                      <details className="depth-disclosure">
-                        <summary className="depth-summary">
-                          <span>{dict.depth.architecture}</span>
-                          <span className="meta depth-summary-meta">
-                            {item.diagram.title}
-                          </span>
-                        </summary>
-                        <R2UploadDiagram
-                          diagram={item.diagram}
-                          ariaLabel={dict.a11y.r2Diagram}
-                        />
-                      </details>
+                      <R2UploadDiagram
+                        diagram={item.diagram}
+                        ariaLabel={dict.a11y.r2Diagram}
+                      />
                     ) : null}
                   </div>
                 </div>
                 {item.id === "diveinside" ? (
-                  <details className="depth-disclosure case-captures">
-                    <summary className="depth-summary">
-                      <span>{dict.depth.captures}</span>
-                      <span className="meta depth-summary-meta">
-                        {item.media.map((media) => media.caption).join(" · ")}
-                      </span>
-                    </summary>
-                    <ExperienceMedia
-                      items={item.media}
-                      openImageLabel={dict.a11y.openImage}
-                      closeImageLabel={dict.a11y.closeImage}
-                    />
-                  </details>
+                  <ExperienceMedia
+                    items={item.media}
+                    openImageLabel={dict.a11y.openImage}
+                    closeImageLabel={dict.a11y.closeImage}
+                  />
                 ) : null}
                 {index < dict.experience.items.length - 1 ? (
                   <hr className="rule case-divider" />
@@ -461,14 +444,9 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
                 ))}
               </div>
             </div>
-            <details className="depth-disclosure opensource-disclosure">
-              <summary className="depth-summary">
-                <span>{dict.depth.architecture}</span>
-              </summary>
-              <BeRealArchitectureDiagram
-                diagram={dict.projects.openSource.diagram}
-              />
-            </details>
+            <BeRealArchitectureDiagram
+              diagram={dict.projects.openSource.diagram}
+            />
           </article>
 
           <div className="personal-projects" aria-labelledby="personal-projects-title">

@@ -495,15 +495,6 @@ pre {
   max-width: 12ch;
 }
 
-.hero-positioning {
-  max-width: 36rem;
-  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
-  line-height: 1.35;
-  letter-spacing: -0.015em;
-  color: var(--text);
-}
-
 .hero-lead {
   max-width: 36rem;
   font-size: clamp(0.98rem, 1.35vw, 1.08rem);
@@ -518,7 +509,7 @@ pre {
 .hero-snapshot {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem 1.25rem;
   max-width: 100%;
   margin: 0.15rem 0 0;
@@ -547,19 +538,6 @@ pre {
   font-size: 0.75rem;
   line-height: 1.4;
   color: var(--text-muted);
-}
-
-.hero-snapshot-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 0.6rem;
-  margin: 0;
-  font-size: 0.74rem;
-  line-height: 1.5;
-}
-
-.hero-snapshot-stack-label {
-  color: var(--accent);
 }
 
 .hero-actions {
@@ -1031,11 +1009,15 @@ html.has-scroll-reveal .case {
 }
 
 .case-point-body {
+  display: block;
+  min-width: 0;
+}
+
+.case-point-body.has-label {
   display: grid;
   grid-template-columns: 7rem minmax(0, 1fr);
   gap: 0.75rem;
   align-items: start;
-  min-width: 0;
 }
 
 .case-point-label {
@@ -1157,90 +1139,6 @@ html.has-scroll-reveal .case {
 
 .stack-label {
   color: var(--text-muted);
-}
-
-/* Progressive depth disclosures */
-.depth-disclosure {
-  min-width: 0;
-  border-top: 1px solid var(--border);
-  padding-top: 0.9rem;
-}
-
-.depth-summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.3rem 1rem;
-  width: 100%;
-  cursor: pointer;
-  list-style: none;
-  color: var(--accent);
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.78rem;
-  line-height: 1.5;
-  letter-spacing: 0.01em;
-}
-
-.depth-summary::-webkit-details-marker {
-  display: none;
-}
-
-.depth-summary::after {
-  content: "+";
-  flex: 0 0 auto;
-  color: var(--accent);
-  font-size: 1rem;
-  line-height: 1;
-}
-
-.depth-disclosure[open] > .depth-summary::after {
-  content: "−";
-}
-
-.depth-summary-meta {
-  margin-left: auto;
-  color: var(--text-muted);
-  font-size: 0.74rem;
-  text-align: right;
-}
-
-.depth-disclosure > :not(summary) {
-  margin-top: 1rem;
-}
-
-.depth-disclosure .r2-figure {
-  margin-top: 0.75rem;
-  padding-top: 0;
-  border-top: 0;
-}
-
-.case > .depth-disclosure {
-  grid-column: 1 / -1;
-  margin: 0.25rem 0 2.5rem;
-}
-
-.case-captures > .case-media {
-  margin-bottom: 0;
-}
-
-.opensource-disclosure {
-  align-self: start;
-}
-
-.opensource-feature:has(.opensource-disclosure:not([open])) {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.opensource-feature:has(.opensource-disclosure:not([open])) .opensource-copy {
-  max-width: 48rem;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .depth-summary:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.22em;
-  }
 }
 
 /* R2 upload diagram */
@@ -1612,7 +1510,7 @@ html.has-scroll-reveal .case {
 }
 
 .project-card {
-  grid-column: span 6;
+  grid-column: span 5;
   display: grid;
   grid-template-rows: auto 1fr;
   height: 100%;
@@ -1623,13 +1521,13 @@ html.has-scroll-reveal .case {
 
 .project-card-tetris,
 .project-card-digitCnn {
-  grid-column: span 6;
+  grid-column: span 7;
 }
 
 .project-preview {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 16 / 7;
+  aspect-ratio: 16 / 9;
   min-width: 0;
   margin: 0;
   overflow: hidden;
@@ -2093,12 +1991,12 @@ html.has-scroll-reveal .case {
     gap: 0.55rem 1.1rem;
   }
 
-  .case-point-body {
+  .case-point-body.has-label {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.05rem;
   }
 
-  .case-point-label {
+  .case-point-body.has-label .case-point-label {
     padding-top: 0;
   }
 

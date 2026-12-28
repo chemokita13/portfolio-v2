@@ -33,6 +33,15 @@ export function SiteHeader({ locale, dict }: Props) {
         <ActiveSiteNav items={items} label={dict.a11y.mainNav} />
 
         <div className="site-controls">
+          <a
+            className="header-cv"
+            href="/cv.pdf"
+            download
+            aria-label={dict.hero.ctaCv}
+          >
+            {dict.nav.cv}
+            <span aria-hidden="true">↓</span>
+          </a>
           <LanguageSwitcher locale={locale} label={dict.a11y.languageSwitcher} />
           <ThemeToggle
             toDay={dict.a11y.themeToDay}

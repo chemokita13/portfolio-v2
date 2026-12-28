@@ -44,15 +44,16 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
     <main id="content" className="page-frame home">
       <section className="hero" id="top" aria-label={site.name}>
         <div className="hero-copy">
-          <p className="meta hero-eyebrow">
-            <span>{dict.hero.eyebrow}</span>
-          </p>
-
-          <LanguageHint
-            locale={lang}
-            text={dict.hero.languageHint}
-            label={dict.a11y.languageHint}
-          />
+          <div className="hero-eyebrow-row">
+            <p className="meta hero-eyebrow">
+              <span>{dict.hero.eyebrow}</span>
+            </p>
+            <LanguageHint
+              locale={lang}
+              text={dict.hero.languageHint}
+              label={dict.a11y.languageHint}
+            />
+          </div>
 
           <p className="hero-status" role="status">
             <span className="hero-status-dot" aria-hidden="true" />
@@ -80,10 +81,28 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
             {dict.hero.intro}
           </p>
 
+          <ul className="hero-snapshot" aria-label={dict.hero.snapshotLabel}>
+            {dict.hero.snapshot.map((metric) => (
+              <li key={metric.label} className="hero-snapshot-item">
+                <strong>{metric.value}</strong>
+                <span>{metric.label}</span>
+              </li>
+            ))}
+          </ul>
+
           <div className="hero-actions">
             <a className="btn-primary" href={`/${lang}#contact`}>
               {dict.hero.ctaContact}
             </a>
+            <TrackedLink
+              className="btn-secondary"
+              href="/cv.pdf"
+              download
+              analyticsEvent="cv_download"
+            >
+              {dict.hero.ctaCv}
+              <span className="btn-arrow" aria-hidden="true">{dict.hero.downloadIcon}</span>
+            </TrackedLink>
             <TrackedLink
               className="btn-secondary"
               href={site.github}
@@ -107,15 +126,6 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
               <LinkedInIcon className="social-icon" />
               {dict.hero.ctaLinkedin}
               <span className="btn-arrow" aria-hidden="true">{dict.hero.externalIcon}</span>
-            </TrackedLink>
-            <TrackedLink
-              className="btn-secondary"
-              href="/cv.pdf"
-              download
-              analyticsEvent="cv_download"
-            >
-              {dict.hero.ctaCv}
-              <span className="btn-arrow" aria-hidden="true">{dict.hero.downloadIcon}</span>
             </TrackedLink>
           </div>
         </div>
@@ -162,9 +172,12 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
           <p className="meta section-label">{dict.about.label}</p>
         </div>
         <div className="section-body">
-          <h2 className="section-title" id="about-title">
-            {dict.about.title}
-          </h2>
+          <div className="section-heading">
+            <p className="meta section-kicker">{dict.about.title}</p>
+            <h2 className="section-title" id="about-title">
+              {dict.about.heading}
+            </h2>
+          </div>
           <div className="about-text">
             {dict.about.body.map((paragraph, index) => (
               <p key={paragraph} className="body-text">
@@ -187,9 +200,12 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
         </div>
         <div className="section-body">
           <div className="experience-intro">
-            <h2 className="section-title" id="experience-title">
-              {dict.experience.title}
-            </h2>
+            <div className="section-heading">
+              <p className="meta section-kicker">{dict.experience.title}</p>
+              <h2 className="section-title" id="experience-title">
+                {dict.experience.heading}
+              </h2>
+            </div>
             <p className="body-text muted">{dict.experience.note}</p>
           </div>
 
@@ -202,6 +218,14 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
                     <p className="meta case-kind">
                       {item.kind} · {item.location}
                     </p>
+                  </div>
+                  <div className="case-main">
+                    <div className="case-heading">
+                      <p className="case-company">
+                        <span className="case-company-name">{item.company}</span>
+                      </p>
+                      <h3 className="case-role">{item.role}</h3>
+                    </div>
                     <div className="case-results">
                       <ul
                         className="case-kpis"
@@ -209,50 +233,60 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
                       >
                         {item.kpis.map((kpi) => (
                           <li key={`${kpi.value}-${kpi.label}`} className="case-kpi">
-                            <strong>{kpi.value}</strong> {kpi.label}
+                            <strong>{kpi.value}</strong>
+                            <span>{kpi.label}</span>
                           </li>
                         ))}
                       </ul>
                       <p className="case-wink">{item.wink}</p>
                     </div>
-                  </div>
-                  <div className="case-main">
-                    <p className="case-company">
-                      <span className="case-company-name">{item.company}</span>
+                    <p className="body-text case-outcome">
+                      {renderHighlights(item.outcome, item.highlights.summary)}
                     </p>
-                    <h3 className="case-role">{item.role}</h3>
-                    <p className="body-text case-summary">
+                    <p className="body-text muted case-summary">
                       {renderHighlights(item.summary, item.highlights.summary)}
                     </p>
 
                     <ul className="case-points">
-                      {item.points.map((point, pointIndex) => (
-                        <li key={point} className="case-point">
-                          <span className="case-point-marker" aria-hidden="true" />
-                          <span>
-                            {renderHighlights(
-                              point,
-                              item.highlights.points[pointIndex] ?? [],
-                            )}
-                          </span>
-                          {dict.experience.marginNotes
-                            .filter(
-                              (note) =>
-                                note.itemId === item.id &&
-                                note.pointIndex === pointIndex,
-                            )
-                            .map((note) => (
-                              <span
-                                key={note.itemId}
-                                className="experience-margin-note"
-                                aria-hidden="true"
-                              >
-                                {"// "}
-                                {note.text}
+                      {item.points.map((point, pointIndex) => {
+                        const pointLabel = item.pointLabels[pointIndex];
+                        return (
+                          <li key={point} className="case-point">
+                            <span className="case-point-marker" aria-hidden="true" />
+                            <span
+                              className={`case-point-body${pointLabel ? " has-label" : ""}`}
+                            >
+                              {pointLabel ? (
+                                <span className="case-point-label">
+                                  {pointLabel}
+                                </span>
+                              ) : null}
+                              <span className="case-point-text">
+                                {renderHighlights(
+                                  point,
+                                  item.highlights.points[pointIndex] ?? [],
+                                )}
+                                {dict.experience.marginNotes
+                                  .filter(
+                                    (note) =>
+                                      note.itemId === item.id &&
+                                      note.pointIndex === pointIndex,
+                                  )
+                                  .map((note) => (
+                                    <span
+                                      key={note.itemId}
+                                      className="experience-margin-note"
+                                      aria-hidden="true"
+                                    >
+                                      {"// "}
+                                      {note.text}
+                                    </span>
+                                  ))}
                               </span>
-                            ))}
-                        </li>
-                      ))}
+                            </span>
+                          </li>
+                        );
+                      })}
                     </ul>
 
                     <ul className="tag-list" aria-label={dict.a11y.stackList}>
@@ -296,11 +330,14 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
         </div>
         <div className="section-body">
           <h2 className="section-title" id="trajectory-title">
-            {dict.trajectory.educationTitle}
+            {dict.trajectory.heading}
           </h2>
 
           <div className="trajectory-grid">
             <div className="trajectory-block">
+              <p className="meta trajectory-subhead">
+                {dict.trajectory.educationTitle}
+              </p>
               <article className="edu-card">
                 <p className="meta edu-period">{dict.trajectory.education.period}</p>
                 <h3 className="edu-degree">{dict.trajectory.education.degree}</h3>
@@ -361,8 +398,11 @@ export default async function LocaleHome({ params }: PageProps<"/[lang]">) {
             <div className="opensource-copy">
               <p className="meta project-kicker">{dict.projects.openSource.label}</p>
               <h3 className="opensource-title" id="opensource-title">
-                {dict.projects.openSource.title}
+                {dict.projects.openSource.heading}
               </h3>
+              <p className="opensource-subtitle">
+                {dict.projects.openSource.title}
+              </p>
               <p className="body-text opensource-summary">
                 {dict.projects.openSource.summary}
               </p>

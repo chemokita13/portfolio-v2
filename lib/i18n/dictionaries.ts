@@ -37,6 +37,7 @@ export const dictionaries = {
       experience: "Experience",
       projects: "Projects",
       contact: "Contact",
+      cv: "CV",
     },
     theme: {
       day: "Day",
@@ -91,8 +92,19 @@ export const dictionaries = {
       statusSeparator: "·",
       statusDetail: "Europe / remote",
       role: "Software engineering student.",
+      positioning: "Full-stack developer · CS student at UVa '28",
       intro:
         "I build reliable web products with care for the people using them, the systems behind them, and the details that hold up in production.",
+      snapshotLabel: "At a glance",
+      snapshot: [
+        { value: "3+ yrs", label: "production experience" },
+        { value: "100+", label: "teachers in 4 countries, 1,900+ evals" },
+        { value: "60+", label: "students, 6,000+ questions" },
+        { value: "~100★", label: "open-source stars (84+18)" },
+      ],
+      snapshotStackLabel: "Core stack",
+      snapshotStack:
+        "TypeScript · Next.js · NestJS · PostgreSQL · Docker · AWS",
       ctaContact: "Contact",
       ctaCv: "Download CV",
       ctaGithub: "GitHub",
@@ -106,6 +118,7 @@ export const dictionaries = {
     about: {
       label: "About",
       title: "A practical way of building.",
+      heading: "Full-stack developer, 3 years in production.",
       body: [
         "I'm José María Pahino Leibu, a Computer Science student at the University of Valladolid and a developer who learns by shipping real products.",
         "Since 2023 I've worked part-time at Diveinside SL on a B2B mental health analytics platform used by 100+ teachers across four countries, with 1,900+ evaluations processed in production.",
@@ -122,6 +135,7 @@ export const dictionaries = {
     experience: {
       label: "Experience",
       title: "Private work, told as case studies.",
+      heading: "Two roles, measured in outcomes.",
       note: "Private codebases and sensitive data stay private. These summaries focus on the problem, the system, and the outcome.",
       metricsLabel: "Selected results",
       marginNotes: [
@@ -143,8 +157,11 @@ export const dictionaries = {
             { value: "1,900+", label: "evals" },
           ],
           wink: "↳ zero leaks",
+          outcome:
+            "Shipped privacy-first product features for a B2B mental health platform used by 100+ teachers across 4 countries.",
           summary:
             "A B2B mental health analytics platform used by schools to run and understand wellbeing assessments.",
+          pointLabels: ["Stack", "Scale", "Data", "Privacy", "Delivery"],
           points: [
             "Built and maintained product features across a NestJS, Next.js, and TypeScript stack, containerized with Docker.",
             "Supported a platform used by 100+ teachers across 4 countries (Spain, Mexico, Chile, Ecuador), processing 1,900+ evaluations through Typeform webhooks.",
@@ -200,8 +217,11 @@ export const dictionaries = {
             { value: "#1", label: "local SEO" },
           ],
           wink: "↳ mode: shipping",
+          outcome:
+            "Built and run a full-stack exam platform with 60+ active students, a 6,000+ question bank, and #1 local SEO.",
           summary:
             "A full-stack e-learning platform for police exam preparation, built for daily use by students and instructors.",
+          pointLabels: ["Build", "Assessment", "Infrastructure", "Uploads"],
           points: [
             "Designed and built the platform end to end with Next.js, NestJS, and PostgreSQL for 60+ active students.",
             "Created a 6,000+ question bank with an adaptive engine that prioritizes personal and global mistakes, plus a bulk plain-text parser for content ingestion.",
@@ -255,6 +275,7 @@ export const dictionaries = {
     },
     trajectory: {
       label: "Trajectory",
+      heading: "Education, awards & technical stack",
       educationTitle: "Education",
       education: {
         degree: "BSc in Computer Science",
@@ -321,6 +342,7 @@ export const dictionaries = {
         "Open-source systems, a game built from first principles, and experiments in interaction and machine learning.",
       openSource: {
         label: "Open source",
+        heading: "beReal-api + BeRealGate — ~100★ open source",
         title: "One social product, two sides of the same system",
         summary:
           "beReal-api exposed the service; BeRealGate turned it into a web client. Together, they trace the work from reverse engineering through an API to a usable interface.",
@@ -443,6 +465,10 @@ export const dictionaries = {
           "The contact form is unavailable. Please email hola@jmpahino.dev directly.",
       },
     },
+    depth: {
+      architecture: "View architecture diagram",
+      captures: "View product captures",
+    },
     sectionIndex: {
       about: "01",
       experience: "02",
@@ -492,6 +518,7 @@ export const dictionaries = {
       experience: "Experiencia",
       projects: "Proyectos",
       contact: "Contacto",
+      cv: "CV",
     },
     theme: {
       day: "Día",
@@ -546,8 +573,19 @@ export const dictionaries = {
       statusSeparator: "·",
       statusDetail: "Europa / remoto",
       role: "Estudiante de ingeniería informática.",
+      positioning: "Desarrollador full-stack · Informática en la UVa '28",
       intro:
         "Construyo productos web fiables con cuidado por las personas que los usan, los sistemas que hay detrás y los detalles que aguantan en producción.",
+      snapshotLabel: "De un vistazo",
+      snapshot: [
+        { value: "3+ años", label: "en producción" },
+        { value: "100+", label: "docentes en 4 países, 1.900+ evaluaciones" },
+        { value: "60+", label: "alumnos, 6.000+ preguntas" },
+        { value: "~100★", label: "estrellas open source (84+18)" },
+      ],
+      snapshotStackLabel: "Stack principal",
+      snapshotStack:
+        "TypeScript · Next.js · NestJS · PostgreSQL · Docker · AWS",
       ctaContact: "Contactar",
       ctaCv: "Descargar CV",
       ctaGithub: "GitHub",
@@ -561,6 +599,7 @@ export const dictionaries = {
     about: {
       label: "Sobre mí",
       title: "Una forma práctica de construir.",
+      heading: "Desarrollador full-stack, 3 años en producción.",
       body: [
         "Soy José María Pahino Leibu, estudiante de Ingeniería Informática en la Universidad de Valladolid y desarrollador que aprende sacando productos reales adelante.",
         "Desde 2023 trabajo a jornada parcial en Diveinside SL en una plataforma B2B de analítica de salud mental usada por más de 100 docentes en cuatro países, con más de 1.900 evaluaciones procesadas en producción.",
@@ -577,6 +616,7 @@ export const dictionaries = {
     experience: {
       label: "Experiencia",
       title: "Trabajo privado, contado como casos de estudio.",
+      heading: "Dos roles, medidos en resultados.",
       note: "El código privado y los datos sensibles se quedan en privado. Estos resúmenes se centran en el problema, el sistema y el resultado.",
       metricsLabel: "Resultados destacados",
       marginNotes: [
@@ -598,8 +638,11 @@ export const dictionaries = {
             { value: "1.900+", label: "evaluaciones" },
           ],
           wink: "↳ cero filtraciones",
+          outcome:
+            "Desarrollé funcionalidades con foco en privacidad para una plataforma B2B de salud mental usada por más de 100 docentes en 4 países.",
           summary:
             "Una plataforma B2B de analítica de salud mental usada por centros educativos para realizar y entender evaluaciones de bienestar.",
+          pointLabels: ["Stack", "Escala", "Datos", "Privacidad", "Entrega"],
           points: [
             "Desarrollé y mantuve funcionalidades de producto en un stack con NestJS, Next.js y TypeScript, contenedorizado con Docker.",
             "Di soporte a una plataforma usada por más de 100 docentes en 4 países (España, México, Chile y Ecuador), procesando más de 1.900 evaluaciones mediante webhooks de Typeform.",
@@ -655,8 +698,11 @@ export const dictionaries = {
             { value: "#1", label: "SEO local" },
           ],
           wink: "↳ modo: produciendo",
+          outcome:
+            "Construí y mantengo una plataforma de examen full-stack con más de 60 alumnos activos, un banco de más de 6.000 preguntas y #1 en SEO local.",
           summary:
             "Una plataforma e-learning full-stack para preparación de oposiciones a policía, pensada para el uso diario de alumnos y profesorado.",
+          pointLabels: ["Producto", "Evaluación", "Infraestructura", "Subidas"],
           points: [
             "Diseñé y construí la plataforma de principio a fin con Next.js, NestJS y PostgreSQL para más de 60 alumnos activos.",
             "Creé un banco de más de 6.000 preguntas con un motor adaptativo que prioriza errores personales y globales, además de un parser masivo en texto plano para la ingesta de contenido.",
@@ -710,6 +756,7 @@ export const dictionaries = {
     },
     trajectory: {
       label: "Trayectoria",
+      heading: "Educación, premios y stack técnico",
       educationTitle: "Educación",
       education: {
         degree: "Grado en Ingeniería Informática",
@@ -777,6 +824,7 @@ export const dictionaries = {
         "Sistemas open source, un juego construido desde cero y experimentos de interacción y aprendizaje automático.",
       openSource: {
         label: "Open source",
+        heading: "beReal-api + BeRealGate — ~100★ en open source",
         title: "Un producto social, dos caras del mismo sistema",
         summary:
           "beReal-api expuso el servicio y BeRealGate lo convirtió en un cliente web. Juntos recorren el trabajo desde la ingeniería inversa hasta una API y una interfaz usable.",
@@ -898,6 +946,10 @@ export const dictionaries = {
         configuration:
           "El formulario no está disponible. Escríbeme a hola@jmpahino.dev.",
       },
+    },
+    depth: {
+      architecture: "Ver diagrama de arquitectura",
+      captures: "Ver capturas del producto",
     },
     sectionIndex: {
       about: "01",

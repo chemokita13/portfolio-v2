@@ -2127,7 +2127,9 @@ html.has-scroll-reveal .case {
   }
 
   .bereal-diagram {
-    padding: 0.45rem;
+    max-width: 20rem;
+    margin-inline: auto;
+    padding: 0.4rem;
   }
 
   .footer-right {

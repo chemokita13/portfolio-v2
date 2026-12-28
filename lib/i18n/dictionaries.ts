@@ -153,13 +153,13 @@ export const dictionaries = {
           ],
           wink: "↳ zero leaks",
           outcome:
-            "Shipped privacy-first product features for a B2B mental health platform used by 100+ teachers across 4 countries.",
+            "Shipped privacy-first product features for a B2B mental health platform, from product work to production support.",
           summary:
             "A B2B mental health analytics platform used by schools to run and understand wellbeing assessments.",
           pointLabels: ["", "Scale", "", "Privacy", ""],
           points: [
             "Built and maintained product features across a NestJS, Next.js, and TypeScript stack, containerized with Docker.",
-            "Supported a platform used by 100+ teachers across 4 countries (Spain, Mexico, Chile, Ecuador), processing 1,900+ evaluations through Typeform webhooks.",
+            "Supported production use across Spain, Mexico, Chile, and Ecuador, processing wellbeing evaluations through Typeform webhooks.",
             "Worked with polyglot persistence: PostgreSQL, MongoDB, and AWS S3 for GDPR-scoped logs.",
             "Implemented privacy safeguards including PII masking in Microsoft Clarity, AWS KMS envelope encryption (AES-GCM), and deterministic SHA-256 hashing.",
             "Shipped through CI/CD with GitHub Actions and pnpm to a VPS managed with PM2.",
@@ -168,7 +168,7 @@ export const dictionaries = {
             summary: [],
             points: [
               ["NestJS", "Next.js", "TypeScript", "Docker"],
-              ["100+ teachers", "4 countries", "1,900+ evaluations"],
+              ["Spain, Mexico, Chile, and Ecuador", "Typeform webhooks"],
               ["PostgreSQL", "MongoDB", "AWS S3"],
               ["PII", "AWS KMS", "AES-GCM", "SHA-256"],
               ["GitHub Actions", "pnpm", "PM2"],
@@ -625,13 +625,13 @@ export const dictionaries = {
           ],
           wink: "↳ cero filtraciones",
           outcome:
-            "Desarrollé funcionalidades con foco en privacidad para una plataforma B2B de salud mental usada por más de 100 docentes en 4 países.",
+            "Desarrollé funcionalidades con foco en privacidad para una plataforma B2B de salud mental, del producto al soporte en producción.",
           summary:
             "Una plataforma B2B de analítica de salud mental usada por centros educativos para realizar y entender evaluaciones de bienestar.",
           pointLabels: ["", "Escala", "", "Privacidad", ""],
           points: [
             "Desarrollé y mantuve funcionalidades de producto en un stack con NestJS, Next.js y TypeScript, contenedorizado con Docker.",
-            "Di soporte a una plataforma usada por más de 100 docentes en 4 países (España, México, Chile y Ecuador), procesando más de 1.900 evaluaciones mediante webhooks de Typeform.",
+            "Di soporte en producción en España, México, Chile y Ecuador, procesando evaluaciones de bienestar mediante webhooks de Typeform.",
             "Trabajé con persistencia políglota: PostgreSQL, MongoDB y AWS S3 para logs con alcance GDPR.",
             "Implementé medidas de privacidad como masking de PII en Microsoft Clarity, cifrado envelope con AWS KMS (AES-GCM) y hash determinista SHA-256.",
             "Desplegué mediante CI/CD con GitHub Actions y pnpm hacia un VPS gestionado con PM2.",
@@ -640,7 +640,7 @@ export const dictionaries = {
             summary: [],
             points: [
               ["NestJS", "Next.js", "TypeScript", "Docker"],
-              ["más de 100 docentes", "4 países", "más de 1.900 evaluaciones"],
+              ["España, México, Chile y Ecuador", "webhooks de Typeform"],
               ["PostgreSQL", "MongoDB", "AWS S3"],
               ["PII", "AWS KMS", "AES-GCM", "SHA-256"],
               ["GitHub Actions", "pnpm", "PM2"],
